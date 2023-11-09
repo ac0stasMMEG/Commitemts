@@ -11,6 +11,11 @@
 			<?php echo $this->Html->link($commitment['Category']['name'], array('controller' => 'categories', 'action' => 'view', $commitment['Category']['id'])); ?>
 			&nbsp;
 		</dd>
+		<dt><?php echo __('Ministry'); ?></dt>
+		<dd>
+			<?php echo $this->Html->link($commitment['Ministry']['name'], array('controller' => 'ministries', 'action' => 'view', $commitment['Ministry']['id'])); ?>
+			&nbsp;
+		</dd>
 		<dt><?php echo __('Name'); ?></dt>
 		<dd>
 			<?php echo h($commitment['Commitment']['name']); ?>
@@ -19,6 +24,11 @@
 		<dt><?php echo __('Order'); ?></dt>
 		<dd>
 			<?php echo h($commitment['Commitment']['order']); ?>
+			&nbsp;
+		</dd>
+		<dt><?php echo __('Year'); ?></dt>
+		<dd>
+			<?php echo h($commitment['Commitment']['year']); ?>
 			&nbsp;
 		</dd>
 		<dt><?php echo __('Created'); ?></dt>
@@ -42,6 +52,8 @@
 		<li><?php echo $this->Html->link(__('New Commitment'), array('action' => 'add')); ?> </li>
 		<li><?php echo $this->Html->link(__('List Categories'), array('controller' => 'categories', 'action' => 'index')); ?> </li>
 		<li><?php echo $this->Html->link(__('New Category'), array('controller' => 'categories', 'action' => 'add')); ?> </li>
+		<li><?php echo $this->Html->link(__('List Ministries'), array('controller' => 'ministries', 'action' => 'index')); ?> </li>
+		<li><?php echo $this->Html->link(__('New Ministry'), array('controller' => 'ministries', 'action' => 'add')); ?> </li>
 		<li><?php echo $this->Html->link(__('List Answers'), array('controller' => 'answers', 'action' => 'index')); ?> </li>
 		<li><?php echo $this->Html->link(__('New Answer'), array('controller' => 'answers', 'action' => 'add')); ?> </li>
 	</ul>
@@ -52,9 +64,9 @@
 	<table cellpadding = "0" cellspacing = "0">
 	<tr>
 		<th><?php echo __('Id'); ?></th>
-		<th><?php echo __('Person Id'); ?></th>
-		<th><?php echo __('Commitment Id'); ?></th>
 		<th><?php echo __('Question Id'); ?></th>
+		<th><?php echo __('Commitment Id'); ?></th>
+		<th><?php echo __('Period'); ?></th>
 		<th><?php echo __('Name'); ?></th>
 		<th><?php echo __('Created'); ?></th>
 		<th><?php echo __('Modified'); ?></th>
@@ -63,9 +75,9 @@
 	<?php foreach ($commitment['Answer'] as $answer): ?>
 		<tr>
 			<td><?php echo $answer['id']; ?></td>
-			<td><?php echo $answer['person_id']; ?></td>
-			<td><?php echo $answer['commitment_id']; ?></td>
 			<td><?php echo $answer['question_id']; ?></td>
+			<td><?php echo $answer['commitment_id']; ?></td>
+			<td><?php echo $answer['period']; ?></td>
 			<td><?php echo $answer['name']; ?></td>
 			<td><?php echo $answer['created']; ?></td>
 			<td><?php echo $answer['modified']; ?></td>

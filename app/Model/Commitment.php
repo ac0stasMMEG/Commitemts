@@ -4,11 +4,17 @@ App::uses('AppModel', 'Model');
  * Commitment Model
  *
  * @property Category $Category
+ * @property Ministry $Ministry
  * @property Answer $Answer
  */
 class Commitment extends AppModel {
 
-	public $actsAs = array('Containable');
+/**
+ * Display field
+ *
+ * @var string
+ */
+	public $displayField = 'name';
 
 /**
  * Validation rules
@@ -59,6 +65,13 @@ class Commitment extends AppModel {
 		'Category' => array(
 			'className' => 'Category',
 			'foreignKey' => 'category_id',
+			'conditions' => '',
+			'fields' => '',
+			'order' => ''
+		),
+		'Ministry' => array(
+			'className' => 'Ministry',
+			'foreignKey' => 'ministry_id',
 			'conditions' => '',
 			'fields' => '',
 			'order' => ''

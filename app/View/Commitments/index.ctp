@@ -5,8 +5,10 @@
 	<tr>
 			<th><?php echo $this->Paginator->sort('id'); ?></th>
 			<th><?php echo $this->Paginator->sort('category_id'); ?></th>
+			<th><?php echo $this->Paginator->sort('ministry_id'); ?></th>
 			<th><?php echo $this->Paginator->sort('name'); ?></th>
 			<th><?php echo $this->Paginator->sort('order'); ?></th>
+			<th><?php echo $this->Paginator->sort('year'); ?></th>
 			<th><?php echo $this->Paginator->sort('created'); ?></th>
 			<th><?php echo $this->Paginator->sort('modified'); ?></th>
 			<th class="actions"><?php echo __('Actions'); ?></th>
@@ -19,8 +21,12 @@
 		<td>
 			<?php echo $this->Html->link($commitment['Category']['name'], array('controller' => 'categories', 'action' => 'view', $commitment['Category']['id'])); ?>
 		</td>
+		<td>
+			<?php echo $this->Html->link($commitment['Ministry']['name'], array('controller' => 'ministries', 'action' => 'view', $commitment['Ministry']['id'])); ?>
+		</td>
 		<td><?php echo h($commitment['Commitment']['name']); ?>&nbsp;</td>
 		<td><?php echo h($commitment['Commitment']['order']); ?>&nbsp;</td>
+		<td><?php echo h($commitment['Commitment']['year']); ?>&nbsp;</td>
 		<td><?php echo h($commitment['Commitment']['created']); ?>&nbsp;</td>
 		<td><?php echo h($commitment['Commitment']['modified']); ?>&nbsp;</td>
 		<td class="actions">
@@ -52,6 +58,8 @@
 		<li><?php echo $this->Html->link(__('New Commitment'), array('action' => 'add')); ?></li>
 		<li><?php echo $this->Html->link(__('List Categories'), array('controller' => 'categories', 'action' => 'index')); ?> </li>
 		<li><?php echo $this->Html->link(__('New Category'), array('controller' => 'categories', 'action' => 'add')); ?> </li>
+		<li><?php echo $this->Html->link(__('List Ministries'), array('controller' => 'ministries', 'action' => 'index')); ?> </li>
+		<li><?php echo $this->Html->link(__('New Ministry'), array('controller' => 'ministries', 'action' => 'add')); ?> </li>
 		<li><?php echo $this->Html->link(__('List Answers'), array('controller' => 'answers', 'action' => 'index')); ?> </li>
 		<li><?php echo $this->Html->link(__('New Answer'), array('controller' => 'answers', 'action' => 'add')); ?> </li>
 	</ul>

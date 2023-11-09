@@ -4,9 +4,9 @@
 		<legend><?php echo __('Edit Answer'); ?></legend>
 	<?php
 		echo $this->Form->input('id');
-		echo $this->Form->input('person_id');
-		echo $this->Form->input('commitment_id');
 		echo $this->Form->input('question_id');
+		echo $this->Form->input('commitment_id');
+		echo $this->Form->input('period');
 		echo $this->Form->input('name');
 	?>
 	</fieldset>
@@ -18,11 +18,9 @@
 
 		<li><?php echo $this->Form->postLink(__('Delete'), array('action' => 'delete', $this->Form->value('Answer.id')), array('confirm' => __('Are you sure you want to delete # %s?', $this->Form->value('Answer.id')))); ?></li>
 		<li><?php echo $this->Html->link(__('List Answers'), array('action' => 'index')); ?></li>
-		<li><?php echo $this->Html->link(__('List People'), array('controller' => 'people', 'action' => 'index')); ?> </li>
-		<li><?php echo $this->Html->link(__('New Person'), array('controller' => 'people', 'action' => 'add')); ?> </li>
-		<li><?php echo $this->Html->link(__('List Commitments'), array('controller' => 'commitments', 'action' => 'index')); ?> </li>
-		<li><?php echo $this->Html->link(__('New Commitment'), array('controller' => 'commitments', 'action' => 'add')); ?> </li>
 		<li><?php echo $this->Html->link(__('List Questions'), array('controller' => 'questions', 'action' => 'index')); ?> </li>
 		<li><?php echo $this->Html->link(__('New Question'), array('controller' => 'questions', 'action' => 'add')); ?> </li>
+		<li><?php echo $this->Html->link(__('List Commitments'), array('controller' => 'commitments', 'action' => 'index')); ?> </li>
+		<li><?php echo $this->Html->link(__('New Commitment'), array('controller' => 'commitments', 'action' => 'add')); ?> </li>
 	</ul>
 </div>

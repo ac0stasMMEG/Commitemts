@@ -4,12 +4,18 @@ App::uses('AppModel', 'Model');
  * Category Model
  *
  * @property Category $ParentCategory
+ * @property Period $Period
  * @property Category $ChildCategory
  * @property Commitment $Commitment
  */
 class Category extends AppModel {
 
-	public $actsAs = array('Containable');
+/**
+ * Display field
+ *
+ * @var string
+ */
+	public $displayField = 'name';
 
 /**
  * Validation rules
@@ -17,9 +23,29 @@ class Category extends AppModel {
  * @var array
  */
 	public $validate = array(
+		'period_id' => array(
+			'uuid' => array(
+				'rule' => array('uuid'),
+				//'message' => 'Your custom message here',
+				//'allowEmpty' => false,
+				//'required' => false,
+				//'last' => false, // Stop validation after this rule
+				//'on' => 'create', // Limit validation to 'create' or 'update' operations
+			),
+		),
 		'name' => array(
 			'notBlank' => array(
 				'rule' => array('notBlank'),
+				//'message' => 'Your custom message here',
+				//'allowEmpty' => false,
+				//'required' => false,
+				//'last' => false, // Stop validation after this rule
+				//'on' => 'create', // Limit validation to 'create' or 'update' operations
+			),
+		),
+		'all' => array(
+			'numeric' => array(
+				'rule' => array('numeric'),
 				//'message' => 'Your custom message here',
 				//'allowEmpty' => false,
 				//'required' => false,
@@ -40,6 +66,13 @@ class Category extends AppModel {
 		'ParentCategory' => array(
 			'className' => 'Category',
 			'foreignKey' => 'parent_id',
+			'conditions' => '',
+			'fields' => '',
+			'order' => ''
+		),
+		'Period' => array(
+			'className' => 'Period',
+			'foreignKey' => 'period_id',
 			'conditions' => '',
 			'fields' => '',
 			'order' => ''

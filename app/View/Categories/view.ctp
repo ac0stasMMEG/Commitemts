@@ -11,9 +11,19 @@
 			<?php echo $this->Html->link($category['ParentCategory']['name'], array('controller' => 'categories', 'action' => 'view', $category['ParentCategory']['id'])); ?>
 			&nbsp;
 		</dd>
+		<dt><?php echo __('Period'); ?></dt>
+		<dd>
+			<?php echo $this->Html->link($category['Period']['id'], array('controller' => 'periods', 'action' => 'view', $category['Period']['id'])); ?>
+			&nbsp;
+		</dd>
 		<dt><?php echo __('Name'); ?></dt>
 		<dd>
 			<?php echo h($category['Category']['name']); ?>
+			&nbsp;
+		</dd>
+		<dt><?php echo __('All'); ?></dt>
+		<dd>
+			<?php echo h($category['Category']['all']); ?>
 			&nbsp;
 		</dd>
 		<dt><?php echo __('Created'); ?></dt>
@@ -37,6 +47,8 @@
 		<li><?php echo $this->Html->link(__('New Category'), array('action' => 'add')); ?> </li>
 		<li><?php echo $this->Html->link(__('List Categories'), array('controller' => 'categories', 'action' => 'index')); ?> </li>
 		<li><?php echo $this->Html->link(__('New Parent Category'), array('controller' => 'categories', 'action' => 'add')); ?> </li>
+		<li><?php echo $this->Html->link(__('List Periods'), array('controller' => 'periods', 'action' => 'index')); ?> </li>
+		<li><?php echo $this->Html->link(__('New Period'), array('controller' => 'periods', 'action' => 'add')); ?> </li>
 		<li><?php echo $this->Html->link(__('List Commitments'), array('controller' => 'commitments', 'action' => 'index')); ?> </li>
 		<li><?php echo $this->Html->link(__('New Commitment'), array('controller' => 'commitments', 'action' => 'add')); ?> </li>
 	</ul>
@@ -48,7 +60,9 @@
 	<tr>
 		<th><?php echo __('Id'); ?></th>
 		<th><?php echo __('Parent Id'); ?></th>
+		<th><?php echo __('Period Id'); ?></th>
 		<th><?php echo __('Name'); ?></th>
+		<th><?php echo __('All'); ?></th>
 		<th><?php echo __('Created'); ?></th>
 		<th><?php echo __('Modified'); ?></th>
 		<th class="actions"><?php echo __('Actions'); ?></th>
@@ -57,7 +71,9 @@
 		<tr>
 			<td><?php echo $childCategory['id']; ?></td>
 			<td><?php echo $childCategory['parent_id']; ?></td>
+			<td><?php echo $childCategory['period_id']; ?></td>
 			<td><?php echo $childCategory['name']; ?></td>
+			<td><?php echo $childCategory['all']; ?></td>
 			<td><?php echo $childCategory['created']; ?></td>
 			<td><?php echo $childCategory['modified']; ?></td>
 			<td class="actions">
@@ -83,8 +99,10 @@
 	<tr>
 		<th><?php echo __('Id'); ?></th>
 		<th><?php echo __('Category Id'); ?></th>
+		<th><?php echo __('Ministry Id'); ?></th>
 		<th><?php echo __('Name'); ?></th>
 		<th><?php echo __('Order'); ?></th>
+		<th><?php echo __('Year'); ?></th>
 		<th><?php echo __('Created'); ?></th>
 		<th><?php echo __('Modified'); ?></th>
 		<th class="actions"><?php echo __('Actions'); ?></th>
@@ -93,8 +111,10 @@
 		<tr>
 			<td><?php echo $commitment['id']; ?></td>
 			<td><?php echo $commitment['category_id']; ?></td>
+			<td><?php echo $commitment['ministry_id']; ?></td>
 			<td><?php echo $commitment['name']; ?></td>
 			<td><?php echo $commitment['order']; ?></td>
+			<td><?php echo $commitment['year']; ?></td>
 			<td><?php echo $commitment['created']; ?></td>
 			<td><?php echo $commitment['modified']; ?></td>
 			<td class="actions">

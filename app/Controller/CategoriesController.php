@@ -5,6 +5,8 @@ App::uses('AppController', 'Controller');
  *
  * @property Category $Category
  * @property PaginatorComponent $Paginator
+ * @property SessionComponent $Session
+ * @property FlashComponent $Flash
  */
 class CategoriesController extends AppController {
 
@@ -13,7 +15,7 @@ class CategoriesController extends AppController {
  *
  * @var array
  */
-	public $components = array('Paginator');
+	public $components = array('Paginator', 'Session', 'Flash');
 
 /**
  * index method
@@ -56,7 +58,8 @@ class CategoriesController extends AppController {
 			}
 		}
 		$parents = $this->Category->ParentCategory->find('list');
-		$this->set(compact('parents'));
+		$periods = $this->Category->Period->find('list', array('fields' => array('id', 'name')));
+		$this->set(compact('parents', 'periods'));
 	}
 
 /**
@@ -82,7 +85,8 @@ class CategoriesController extends AppController {
 			$this->request->data = $this->Category->find('first', $options);
 		}
 		$parents = $this->Category->ParentCategory->find('list');
-		$this->set(compact('parents'));
+		$periods = $this->Category->Period->find('list', array('fields' => array('id', 'name')));
+		$this->set(compact('parents', 'periods'));
 	}
 
 /**

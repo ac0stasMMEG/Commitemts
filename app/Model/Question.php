@@ -9,13 +9,6 @@ App::uses('AppModel', 'Model');
 class Question extends AppModel {
 
 /**
- * Display field
- *
- * @var string
- */
-	public $displayField = 'name';
-
-/**
  * Validation rules
  *
  * @var array

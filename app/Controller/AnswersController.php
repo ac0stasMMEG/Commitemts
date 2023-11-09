@@ -55,56 +55,10 @@ class AnswersController extends AppController {
 				$this->Flash->error(__('The answer could not be saved. Please, try again.'));
 			}
 		}
-		
 		$people = $this->Answer->Person->find('list');
-		$commitments = $this->Answer->Commitment->find('list	');
+		$commitments = $this->Answer->Commitment->find('list');
 		$questions = $this->Answer->Question->find('list');
 		$this->set(compact('people', 'commitments', 'questions'));
-	}
-
-/**
- * add_transversal method
- *
- * @return void
- */
-	public function add_transversal() {
-		if ($this->request->is('post')) {
-			$this->Answer->create();
-			if ($this->Answer->save($this->request->data)) {
-				$this->Flash->success(__('The answer has been saved.'));
-				return $this->redirect(array('action' => 'index'));
-			} else {
-				$this->Flash->error(__('The answer could not be saved. Please, try again.'));
-			}
-		}
-		$people = $this->Answer->Person->find('list');
-		$commitments = $this->Answer->Commitment->Category->find('all', array('contain' => array('ParentCategory', 'Commitment' => array('order' => array('order' => 'ASC'))), 'conditions' => array('Category.parent_id' => '3ad3c4b7-57de-4f22-a465-b9718995b55a'))); //debug($commitments);
-		$questions = $this->Answer->Question->find('all', array('conditions' => array('form_type_id' => 'a224202a-cbd2-41a7-91c9-ae4897ada42a'), 'order' => array('order' => 'ASC'))); //debug($questions);
-		$basePeriod = $this->basePeriod;
-
-		$this->set(compact('people', 'commitments', 'questions', 'basePeriod'));
-	}
-
-/**
- * add_transversal method
- *
- * @return void
- */
-	public function add_sectoral() {
-		if ($this->request->is('post')) {
-			$this->Answer->create();
-			if ($this->Answer->save($this->request->data)) {
-				$this->Flash->success(__('The answer has been saved.'));
-				return $this->redirect(array('action' => 'index'));
-			} else {
-				$this->Flash->error(__('The answer could not be saved. Please, try again.'));
-			}
-		}
-		$people = $this->Answer->Person->find('list');
-		$commitments = $this->Answer->Commitment->Category->find('all', array('contain' => array('ParentCategory', 'Commitment' => array('order' => array('order' => 'ASC'))), 'conditions' => array('Category.parent_id' => 'd78b94ff-4c85-41b0-8422-ad3d964fbfd4'))); //debug($commitments);
-		$questions = $this->Answer->Question->find('all', array('conditions' => array('form_type_id' => 'ee29cca5-f926-4ae9-8a0d-0f1f505d3a0c'), 'order' => array('order' => 'ASC'))); //debug($questions);
-		$basePeriod = $this->basePeriod;
-		$this->set(compact('people', 'commitments', 'questions', 'basePeriod'));
 	}
 
 /**

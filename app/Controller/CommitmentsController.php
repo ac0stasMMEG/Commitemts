@@ -5,6 +5,8 @@ App::uses('AppController', 'Controller');
  *
  * @property Commitment $Commitment
  * @property PaginatorComponent $Paginator
+ * @property SessionComponent $Session
+ * @property FlashComponent $Flash
  */
 class CommitmentsController extends AppController {
 
@@ -13,7 +15,7 @@ class CommitmentsController extends AppController {
  *
  * @var array
  */
-	public $components = array('Paginator');
+	public $components = array('Paginator', 'Session', 'Flash');
 
 /**
  * index method
@@ -23,6 +25,20 @@ class CommitmentsController extends AppController {
 	public function index() {
 		$this->Commitment->recursive = 0;
 		$this->set('commitments', $this->Paginator->paginate());
+	}
+
+/**
+ * index method
+ *
+ * @return void
+ */
+	public function index_sectoral() {
+		
+		$transversalCommitments = $this->Commitment->find('all', array('conditions' => array('Category.all' => 1), 'order' => array('order' => 'ASC')));
+		$sectoralCommitments = $this->Commitment->find('all', array('conditions' => array('Category.all' => 0, 'Commitment.ministry_id' => $this->Session->read('Auth.User.Person.ministry_id')), 'order' => array('order' => 'ASC'))); //debug($this->Session->read('Auth.User')); exit;
+		$ministryName = $this->Commitment->Ministry->field('name', array('id' => $this->Session->read('Auth.User.Person.ministry_id')));
+
+		$this->set(compact('transversalCommitments', 'ministryName', 'sectoralCommitments'));
 	}
 
 /**
@@ -55,8 +71,29 @@ class CommitmentsController extends AppController {
 				$this->Flash->error(__('The commitment could not be saved. Please, try again.'));
 			}
 		}
-		$categories = $this->Commitment->Category->find('list');
+		$categories = $this->Commitment->Category->find('list', array('conditions' => array('all' => 1)));
 		$this->set(compact('categories'));
+	}
+
+/**
+ * add method
+ *
+ * @return void
+ */
+	public function add_sectoral() {
+		if ($this->request->is('post')) {
+			$this->Commitment->create();
+			if ($this->Commitment->save($this->request->data)) {
+				$this->Flash->success(__('The commitment has been saved.'));
+				return $this->redirect(array('action' => 'index_sectoral'));
+			} else {
+				$this->Flash->error(__('The commitment could not be saved. Please, try again.'));
+			}
+		}
+		$categories = $this->Commitment->Category->find('list', array('conditions' => array('parent_id <>' => NULL, 'all' => 0)));
+		$ministries = $this->Commitment->Ministry->find('list');
+		$ministryId = $this->Session->read('Auth.User.Person.ministry_id');
+		$this->set(compact('categories', 'ministries', 'ministryId'));
 	}
 
 /**
@@ -82,7 +119,8 @@ class CommitmentsController extends AppController {
 			$this->request->data = $this->Commitment->find('first', $options);
 		}
 		$categories = $this->Commitment->Category->find('list');
-		$this->set(compact('categories'));
+		$ministries = $this->Commitment->Ministry->find('list');
+		$this->set(compact('categories', 'ministries'));
 	}
 
 /**

@@ -3,6 +3,7 @@ App::uses('AppModel', 'Model');
 /**
  * Ministry Model
  *
+ * @property Commitment $Commitment
  * @property Person $Person
  */
 class Ministry extends AppModel {
@@ -33,6 +34,19 @@ class Ministry extends AppModel {
  * @var array
  */
 	public $hasMany = array(
+		'Commitment' => array(
+			'className' => 'Commitment',
+			'foreignKey' => 'ministry_id',
+			'dependent' => false,
+			'conditions' => '',
+			'fields' => '',
+			'order' => '',
+			'limit' => '',
+			'offset' => '',
+			'exclusive' => '',
+			'finderQuery' => '',
+			'counterQuery' => ''
+		),
 		'Person' => array(
 			'className' => 'Person',
 			'foreignKey' => 'ministry_id',

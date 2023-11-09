@@ -106,4 +106,98 @@ class UsersController extends AppController {
 		}
 		return $this->redirect(array('action' => 'index'));
 	}
+
+/**
+ * login method
+ *
+ * @throws NotFoundException
+ * @param string $id
+ * @return void
+ */
+	public function login() {
+		if ($this->request->is('post')) {
+			if ($this->Auth->login()) {
+				$this->Session->setFlash(__('Welcome.'));
+				return $this->redirect(array('action' => 'home'));
+			}
+			$this->Session->setFlash(__('Your username or password was incorrect.'));
+		}
+	}
+
+/**
+ * logout method
+ *
+ * @throws NotFoundException
+ * @param string $id
+ * @return void
+ */
+	public function logout() {
+		$this->Session->setFlash('Good-Bye');
+		$this->redirect($this->Auth->logout());
+	}
+
+/**
+ * dashboard method
+ *
+ * @throws NotFoundException
+ * @param string $id
+ * @return void
+ */
+	public function dashboard() {
+		
+	}
+
+/**
+ * home method
+ *
+ * @throws NotFoundException
+ * @param string $id
+ * @return void
+ */
+	public function home() {
+
+		$this->layout = 'home';
+			
+	}
+
+/**
+ * beforeFilter method
+ *
+ * @throws NotFoundException
+ * @param string $id
+ * @return void
+ */
+	public function beforeFilter() {
+		parent::beforeFilter();
+		$this->Auth->allow('initDB', 'logout', 'home'); // We can remove this line after we're finished
+	}
+
+/**
+ * initDB method
+ *
+ * @throws NotFoundException
+ * @param string $id
+ * @return void
+ */
+
+	public function initDB() {
+		$group = $this->User->Group;
+
+		// Allow admins to everything
+		$group->id = 1;
+		$this->Acl->allow($group, 'controllers');
+
+		// allow qsesora to posts and widgets
+		$group->id = 2;
+		$this->Acl->allow($group, 'controllers');
+
+		// allow generico to posts and widgets
+		$group->id = 3;
+		$this->Acl->allow($group, 'controllers');
+
+		// we add an exit to avoid an ugly "missing views" error message
+		echo "all done";
+		exit;
+	}
+
 }

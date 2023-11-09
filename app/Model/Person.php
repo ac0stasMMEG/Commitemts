@@ -5,7 +5,6 @@ App::uses('AppModel', 'Model');
  *
  * @property Person $ParentPerson
  * @property Ministry $Ministry
- * @property Answer $Answer
  * @property Person $ChildPerson
  * @property User $User
  */
@@ -89,19 +88,6 @@ class Person extends AppModel {
  * @var array
  */
 	public $hasMany = array(
-		'Answer' => array(
-			'className' => 'Answer',
-			'foreignKey' => 'person_id',
-			'dependent' => false,
-			'conditions' => '',
-			'fields' => '',
-			'order' => '',
-			'limit' => '',
-			'offset' => '',
-			'exclusive' => '',
-			'finderQuery' => '',
-			'counterQuery' => ''
-		),
 		'ChildPerson' => array(
 			'className' => 'Person',
 			'foreignKey' => 'parent_id',
