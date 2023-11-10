@@ -1,55 +1,43 @@
-<div class="answers form">
-<?php echo $this->Form->create('Answer'); ?>
+<div class="answers">
+	<?php echo $this->Form->create('Answer'); ?>
 	<fieldset>
-		<legend><?php echo __('Ministerial Transversal Gender Commitments ').$basePeriod.'-'.($basePeriod + 3); ?></legend>
+		<legend><?php echo __('Ministerial Transversal Gender Commitments '); ?></legend>
+		<h3><?php echo $commitment['Commitment']['name']; ?></h3>
 		<table>
-			<?php foreach($commitments as $commitment):?>
+			<?php $count = 0; ?>
+			<?php for($year=$periodStart;$year<=$periodEnd;$year++):?>
 				<tr>
-					<th><?php echo __('N°'); ?></th>
-					<th><?php echo $commitment['Category']['name']; ?></th>
-					<?php foreach($questions as $question): ?>
-						<th><?php echo $question['Question']['name']; ?></th>
-					<?php endforeach; ?>
+					<td colspan="2">
+						<h3><?php echo __('Period ').$year; ?></h3>
+					</td>
 				</tr>
-				<?php foreach($commitment['Commitment'] as $data):?>
+				<?php foreach($questions as $question): ?>
 					<tr>
-						<td><?php echo $data['order']; ?></td>
-						<td><?php echo $data['name']; ?></td>
-						<?php foreach($questions as $question): ?>
-							<td>
-								<table>
-									<?php $year = $basePeriod;?>
-									<?php for($i=0;$i<4;$i++):?>
-										<tr>
-											<td>
-												<?php
-												
-													echo $this->Form->hidden('person_id');
-													echo $this->Form->hidden('commitment_id');
-													echo $this->Form->hidden('question_id');
+						<td style="width:30%"><?php echo h($question['Question']['name']); ?></td>
+						<td>
+							<?php							
+								$id = $this->requestAction('/answers/get_value/'.$question['Question']['id'].'/'.$commitmentId.'/'.$year.'/'.$ministryId.'/id');
+								$value = $this->requestAction('/answers/get_value/'.$question['Question']['id'].'/'.$commitmentId.'/'.$year.'/'.$ministryId.'/name');
 
-													if($question['Question']['order'] == 1):
-														echo $this->Form->input('name', array('label' => false, 'style' => 'width:100px', 'value' => $year++));
-													else:
-														echo $this->Form->input('name', array('label' => false, 'style' => 'width:100px'));
-													endif;
-												?>
-											</td>
-										</tr>
-									<?php endfor; ?>
-								</table>
-							</td>
-						<?php endforeach; ?>
+								echo $this->Form->hidden($count.'.id', array('value' => $id));							
+								echo $this->Form->hidden($count.'.commitment_id', array('value' => $commitmentId));
+								echo $this->Form->hidden($count.'.question_id', array('value' => $question['Question']['id']));
+								echo $this->Form->hidden($count.'.ministry_id', array('value' => $ministryId));
+								echo $this->Form->hidden($count.'.period', array('value' => $year));
+
+								if($question['Question']['order'] == 1):
+									echo $this->Form->input($count.'.name', array('label' => false, 'value' => $year, 'type' => $question['QuestionType']['name']));
+								else:
+									echo $this->Form->input($count.'.name', array('label' => false, 'type' => $question['QuestionType']['name'], 'value' => $value));
+								endif;
+
+								$count++;	
+							?>
+						</td>
 					</tr>
 				<?php endforeach; ?>
-			<?php endforeach; ?>
-		</table>
+			<?php endfor; ?>
+		</table>	
 	</fieldset>
-<?php echo $this->Form->end(__('Submit')); ?>
-</div>
-<div class="actions">
-	<h3><?php echo __('Actions'); ?></h3>
-	<ul>
-		<li><?php echo $this->Html->link(__('Sectorial'), array('action' => 'add_sectoral')); ?></li>
-	</ul>
+	<?php echo $this->Form->end(__('Submit')); ?>
 </div>

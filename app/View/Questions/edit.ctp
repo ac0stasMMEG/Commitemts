@@ -4,6 +4,7 @@
 		<legend><?php echo __('Edit Question'); ?></legend>
 	<?php
 		echo $this->Form->input('id');
+		echo $this->Form->input('question_type_id');
 		echo $this->Form->input('form_type_id');
 		echo $this->Form->input('name');
 		echo $this->Form->input('order');
@@ -17,6 +18,8 @@
 
 		<li><?php echo $this->Form->postLink(__('Delete'), array('action' => 'delete', $this->Form->value('Question.id')), array('confirm' => __('Are you sure you want to delete # %s?', $this->Form->value('Question.id')))); ?></li>
 		<li><?php echo $this->Html->link(__('List Questions'), array('action' => 'index')); ?></li>
+		<li><?php echo $this->Html->link(__('List Question Types'), array('controller' => 'question_types', 'action' => 'index')); ?> </li>
+		<li><?php echo $this->Html->link(__('New Question Type'), array('controller' => 'question_types', 'action' => 'add')); ?> </li>
 		<li><?php echo $this->Html->link(__('List Form Types'), array('controller' => 'form_types', 'action' => 'index')); ?> </li>
 		<li><?php echo $this->Html->link(__('New Form Type'), array('controller' => 'form_types', 'action' => 'add')); ?> </li>
 		<li><?php echo $this->Html->link(__('List Answers'), array('controller' => 'answers', 'action' => 'index')); ?> </li>

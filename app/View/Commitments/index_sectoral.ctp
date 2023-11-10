@@ -16,7 +16,7 @@
 						<td><?php echo h($commitment['Commitment']['order']); ?>&nbsp;</td>
 						<td><?php echo h($commitment['Commitment']['name']); ?>&nbsp;</td>
 						<td class="actions">
-							<?php echo $this->Html->link(__('Add'), array('action' => 'add_sectoral', $commitment['Commitment']['id'])); ?>
+							<?php echo $this->Html->link(__('Add'), array('controller' => 'answers', 'action' => 'add_transversal', $commitment['Commitment']['id'])); ?>
 						</td>
 					</tr>
 				<?php endforeach; ?>
@@ -44,7 +44,7 @@
 						<td><?php echo h($commitment['Category']['name']); ?>&nbsp;</td>
 						<td><?php echo h($commitment['Commitment']['name']); ?>&nbsp;</td>
 						<td class="actions">
-							<?php echo $this->Html->link(__('Add'), array('action' => 'add_sectoral', $commitment['Commitment']['id'])); ?>
+							<?php echo $this->Html->link(__('Add'), array('controller' => 'answers', 'action' => 'add_sectoral', $commitment['Commitment']['id'])); ?>
 						</td>
 						<td></td>
 					</tr>

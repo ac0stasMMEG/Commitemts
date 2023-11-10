@@ -6,6 +6,11 @@
 			<?php echo h($question['Question']['id']); ?>
 			&nbsp;
 		</dd>
+		<dt><?php echo __('Question Type'); ?></dt>
+		<dd>
+			<?php echo $this->Html->link($question['QuestionType']['name'], array('controller' => 'question_types', 'action' => 'view', $question['QuestionType']['id'])); ?>
+			&nbsp;
+		</dd>
 		<dt><?php echo __('Form Type'); ?></dt>
 		<dd>
 			<?php echo $this->Html->link($question['FormType']['name'], array('controller' => 'form_types', 'action' => 'view', $question['FormType']['id'])); ?>
@@ -40,6 +45,8 @@
 		<li><?php echo $this->Form->postLink(__('Delete Question'), array('action' => 'delete', $question['Question']['id']), array('confirm' => __('Are you sure you want to delete # %s?', $question['Question']['id']))); ?> </li>
 		<li><?php echo $this->Html->link(__('List Questions'), array('action' => 'index')); ?> </li>
 		<li><?php echo $this->Html->link(__('New Question'), array('action' => 'add')); ?> </li>
+		<li><?php echo $this->Html->link(__('List Question Types'), array('controller' => 'question_types', 'action' => 'index')); ?> </li>
+		<li><?php echo $this->Html->link(__('New Question Type'), array('controller' => 'question_types', 'action' => 'add')); ?> </li>
 		<li><?php echo $this->Html->link(__('List Form Types'), array('controller' => 'form_types', 'action' => 'index')); ?> </li>
 		<li><?php echo $this->Html->link(__('New Form Type'), array('controller' => 'form_types', 'action' => 'add')); ?> </li>
 		<li><?php echo $this->Html->link(__('List Answers'), array('controller' => 'answers', 'action' => 'index')); ?> </li>
@@ -52,9 +59,9 @@
 	<table cellpadding = "0" cellspacing = "0">
 	<tr>
 		<th><?php echo __('Id'); ?></th>
-		<th><?php echo __('Person Id'); ?></th>
-		<th><?php echo __('Commitment Id'); ?></th>
 		<th><?php echo __('Question Id'); ?></th>
+		<th><?php echo __('Commitment Id'); ?></th>
+		<th><?php echo __('Period'); ?></th>
 		<th><?php echo __('Name'); ?></th>
 		<th><?php echo __('Created'); ?></th>
 		<th><?php echo __('Modified'); ?></th>
@@ -63,9 +70,9 @@
 	<?php foreach ($question['Answer'] as $answer): ?>
 		<tr>
 			<td><?php echo $answer['id']; ?></td>
-			<td><?php echo $answer['person_id']; ?></td>
-			<td><?php echo $answer['commitment_id']; ?></td>
 			<td><?php echo $answer['question_id']; ?></td>
+			<td><?php echo $answer['commitment_id']; ?></td>
+			<td><?php echo $answer['period']; ?></td>
 			<td><?php echo $answer['name']; ?></td>
 			<td><?php echo $answer['created']; ?></td>
 			<td><?php echo $answer['modified']; ?></td>

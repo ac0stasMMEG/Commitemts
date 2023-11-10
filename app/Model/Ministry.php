@@ -3,10 +3,18 @@ App::uses('AppModel', 'Model');
 /**
  * Ministry Model
  *
+ * @property Answer $Answer
  * @property Commitment $Commitment
  * @property Person $Person
  */
 class Ministry extends AppModel {
+
+/**
+ * Display field
+ *
+ * @var string
+ */
+	public $displayField = 'name';
 
 /**
  * Validation rules
@@ -34,6 +42,19 @@ class Ministry extends AppModel {
  * @var array
  */
 	public $hasMany = array(
+		'Answer' => array(
+			'className' => 'Answer',
+			'foreignKey' => 'ministry_id',
+			'dependent' => false,
+			'conditions' => '',
+			'fields' => '',
+			'order' => '',
+			'limit' => '',
+			'offset' => '',
+			'exclusive' => '',
+			'finderQuery' => '',
+			'counterQuery' => ''
+		),
 		'Commitment' => array(
 			'className' => 'Commitment',
 			'foreignKey' => 'ministry_id',

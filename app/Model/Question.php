@@ -3,10 +3,18 @@ App::uses('AppModel', 'Model');
 /**
  * Question Model
  *
+ * @property QuestionType $QuestionType
  * @property FormType $FormType
  * @property Answer $Answer
  */
 class Question extends AppModel {
+
+/**
+ * Display field
+ *
+ * @var string
+ */
+	public $displayField = 'name';
 
 /**
  * Validation rules
@@ -14,6 +22,16 @@ class Question extends AppModel {
  * @var array
  */
 	public $validate = array(
+		'question_type_id' => array(
+			'uuid' => array(
+				'rule' => array('uuid'),
+				//'message' => 'Your custom message here',
+				//'allowEmpty' => false,
+				//'required' => false,
+				//'last' => false, // Stop validation after this rule
+				//'on' => 'create', // Limit validation to 'create' or 'update' operations
+			),
+		),
 		'form_type_id' => array(
 			'uuid' => array(
 				'rule' => array('uuid'),
@@ -54,6 +72,13 @@ class Question extends AppModel {
  * @var array
  */
 	public $belongsTo = array(
+		'QuestionType' => array(
+			'className' => 'QuestionType',
+			'foreignKey' => 'question_type_id',
+			'conditions' => '',
+			'fields' => '',
+			'order' => ''
+		),
 		'FormType' => array(
 			'className' => 'FormType',
 			'foreignKey' => 'form_type_id',

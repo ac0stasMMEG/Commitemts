@@ -5,8 +5,16 @@ App::uses('AppModel', 'Model');
  *
  * @property Question $Question
  * @property Commitment $Commitment
+ * @property Ministry $Ministry
  */
 class Answer extends AppModel {
+
+/**
+ * Display field
+ *
+ * @var string
+ */
+	public $displayField = 'name';
 
 /**
  * Validation rules
@@ -25,6 +33,16 @@ class Answer extends AppModel {
 			),
 		),
 		'commitment_id' => array(
+			'uuid' => array(
+				'rule' => array('uuid'),
+				//'message' => 'Your custom message here',
+				//'allowEmpty' => false,
+				//'required' => false,
+				//'last' => false, // Stop validation after this rule
+				//'on' => 'create', // Limit validation to 'create' or 'update' operations
+			),
+		),
+		'ministry_id' => array(
 			'uuid' => array(
 				'rule' => array('uuid'),
 				//'message' => 'Your custom message here',
@@ -54,6 +72,13 @@ class Answer extends AppModel {
 		'Commitment' => array(
 			'className' => 'Commitment',
 			'foreignKey' => 'commitment_id',
+			'conditions' => '',
+			'fields' => '',
+			'order' => ''
+		),
+		'Ministry' => array(
+			'className' => 'Ministry',
+			'foreignKey' => 'ministry_id',
 			'conditions' => '',
 			'fields' => '',
 			'order' => ''

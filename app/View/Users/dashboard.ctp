@@ -13,6 +13,7 @@
 			<li><?php echo $this->Html->link(__('Formulacion'), array('controller' => 'commitments', 'action' => 'index_sectoral')); ?></li>
 		<?php endif; ?>
 
-		<li><?php echo $this->Html->link(__('Logout'), array('controller' => 'users', 'action' => 'logout')); ?> </li>
+		<li><?php echo $this->Html->link(__('Landing Page'), array('controller' => 'users', 'action' => 'home')); ?></li>
+		<li><?php echo $this->Html->link(__('Logout'), array('controller' => 'users', 'action' => 'logout')); ?></li>
 	</ul>
 </div>

@@ -5,6 +5,8 @@ App::uses('AppController', 'Controller');
  *
  * @property Question $Question
  * @property PaginatorComponent $Paginator
+ * @property SessionComponent $Session
+ * @property FlashComponent $Flash
  */
 class QuestionsController extends AppController {
 
@@ -13,7 +15,7 @@ class QuestionsController extends AppController {
  *
  * @var array
  */
-	public $components = array('Paginator');
+	public $components = array('Paginator', 'Session', 'Flash');
 
 /**
  * index method
@@ -55,8 +57,9 @@ class QuestionsController extends AppController {
 				$this->Flash->error(__('The question could not be saved. Please, try again.'));
 			}
 		}
+		$questionTypes = $this->Question->QuestionType->find('list');
 		$formTypes = $this->Question->FormType->find('list');
-		$this->set(compact('formTypes'));
+		$this->set(compact('questionTypes', 'formTypes'));
 	}
 
 /**
@@ -81,8 +84,9 @@ class QuestionsController extends AppController {
 			$options = array('conditions' => array('Question.' . $this->Question->primaryKey => $id));
 			$this->request->data = $this->Question->find('first', $options);
 		}
+		$questionTypes = $this->Question->QuestionType->find('list');
 		$formTypes = $this->Question->FormType->find('list');
-		$this->set(compact('formTypes'));
+		$this->set(compact('questionTypes', 'formTypes'));
 	}
 
 /**

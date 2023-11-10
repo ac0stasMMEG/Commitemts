@@ -4,6 +4,7 @@
 	<thead>
 	<tr>
 			<th><?php echo $this->Paginator->sort('id'); ?></th>
+			<th><?php echo $this->Paginator->sort('question_type_id'); ?></th>
 			<th><?php echo $this->Paginator->sort('form_type_id'); ?></th>
 			<th><?php echo $this->Paginator->sort('name'); ?></th>
 			<th><?php echo $this->Paginator->sort('order'); ?></th>
@@ -16,6 +17,9 @@
 	<?php foreach ($questions as $question): ?>
 	<tr>
 		<td><?php echo h($question['Question']['id']); ?>&nbsp;</td>
+		<td>
+			<?php echo $this->Html->link($question['QuestionType']['name'], array('controller' => 'question_types', 'action' => 'view', $question['QuestionType']['id'])); ?>
+		</td>
 		<td>
 			<?php echo $this->Html->link($question['FormType']['name'], array('controller' => 'form_types', 'action' => 'view', $question['FormType']['id'])); ?>
 		</td>
@@ -50,6 +54,8 @@
 	<h3><?php echo __('Actions'); ?></h3>
 	<ul>
 		<li><?php echo $this->Html->link(__('New Question'), array('action' => 'add')); ?></li>
+		<li><?php echo $this->Html->link(__('List Question Types'), array('controller' => 'question_types', 'action' => 'index')); ?> </li>
+		<li><?php echo $this->Html->link(__('New Question Type'), array('controller' => 'question_types', 'action' => 'add')); ?> </li>
 		<li><?php echo $this->Html->link(__('List Form Types'), array('controller' => 'form_types', 'action' => 'index')); ?> </li>
 		<li><?php echo $this->Html->link(__('New Form Type'), array('controller' => 'form_types', 'action' => 'add')); ?> </li>
 		<li><?php echo $this->Html->link(__('List Answers'), array('controller' => 'answers', 'action' => 'index')); ?> </li>

@@ -3,6 +3,7 @@
 	<fieldset>
 		<legend><?php echo __('Add Question'); ?></legend>
 	<?php
+		echo $this->Form->input('question_type_id');
 		echo $this->Form->input('form_type_id');
 		echo $this->Form->input('name');
 		echo $this->Form->input('order');
@@ -15,6 +16,8 @@
 	<ul>
 
 		<li><?php echo $this->Html->link(__('List Questions'), array('action' => 'index')); ?></li>
+		<li><?php echo $this->Html->link(__('List Question Types'), array('controller' => 'question_types', 'action' => 'index')); ?> </li>
+		<li><?php echo $this->Html->link(__('New Question Type'), array('controller' => 'question_types', 'action' => 'add')); ?> </li>
 		<li><?php echo $this->Html->link(__('List Form Types'), array('controller' => 'form_types', 'action' => 'index')); ?> </li>
 		<li><?php echo $this->Html->link(__('New Form Type'), array('controller' => 'form_types', 'action' => 'add')); ?> </li>
 		<li><?php echo $this->Html->link(__('List Answers'), array('controller' => 'answers', 'action' => 'index')); ?> </li>
