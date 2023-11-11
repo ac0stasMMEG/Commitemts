@@ -3,7 +3,7 @@
 	<fieldset>
 		<legend><?php echo __('Ministerial Transversal Gender Commitments '); ?></legend>
 		<h3><?php echo $commitment['Commitment']['name']; ?></h3>
-		<table>
+		<table class="table table-bordered" width="100%" cellspacing="0">
 			<?php $count = 0; ?>
 			<?php for($year=$periodStart;$year<=$periodEnd;$year++):?>
 				<tr>

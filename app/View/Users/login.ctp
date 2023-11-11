@@ -1,4 +1,3 @@
-<h2><?php echo __('Login'); ?></h2>
 <?php
 	echo $this->Form->create('User', array(
 		'url' => array(
@@ -6,7 +5,38 @@
 			'action' => 'login'
 		)
 	));
-	echo $this->Form->input('User.username');
-	echo $this->Form->input('User.password');
-	echo $this->Form->end('Login');
+
 ?>
+<div class="container">
+
+<!-- Outer Row -->
+<div class="row justify-content-center">
+
+	<div class="col-xl-5 col-lg-12 col-md-9">
+
+		<div class="card o-hidden border-0 shadow-lg my-5">
+			<div class="card-body p-0">
+				<!-- Nested Row within Card Body -->
+						<div class="p-5">
+							<div class="text-center">
+								<h1 class="h4 text-gray-900 mb-4">Login</h1>
+							</div>
+							<form class="user">
+								<div class="form-group">
+									<?php echo $this->Form->input('User.username' ,array('class'=>'form-control form-control-user')); ?>
+								</div>
+								<div class="form-group">
+								<?php echo $this->Form->input('User.password' ,array('class'=>'form-control form-control-user')); ?>
+								</div>
+								<?php echo $this->Form->end('Login'); ?>
+							</form>
+							<hr>
+						</div>
+			</div>
+		</div>
+
+	</div>
+
+</div>
+
+</div>

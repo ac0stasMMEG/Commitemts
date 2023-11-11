@@ -2,7 +2,7 @@
 	<h2><?php echo $ministryName; ?></h2>
 	<fieldset>
 		<h3><?php echo __('Transversals'); ?></h3>
-		<table cellpadding="0" cellspacing="0">
+		<table class="table table-bordered" width="100%" cellspacing="0">
 			<thead>
 				<tr>
 					<th><?php echo $this->Paginator->sort('order'); ?></th>
@@ -25,7 +25,7 @@
 	</fieldset><hr>
 	<fieldset>
 		<h3><?php echo __('Sectorals'); ?></h3>
-		<table cellpadding="0" cellspacing="0">
+		<table class="table table-bordered" width="100%" cellspacing="0">
 			<thead>
 				<tr>
 					<th><?php echo __('Order'); ?></th>
