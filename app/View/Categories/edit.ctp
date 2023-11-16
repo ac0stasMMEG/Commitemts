@@ -7,7 +7,7 @@
 		echo $this->Form->input('parent_id');
 		echo $this->Form->input('period_id');
 		echo $this->Form->input('name');
-		echo $this->Form->input('all');
+		echo $this->Form->input('all',array('options' => array('1' => 'si', '0' => 'no')));
 	?>
 	</fieldset>
 <?php echo $this->Form->end(__('Submit')); ?>

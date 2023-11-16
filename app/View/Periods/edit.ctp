@@ -6,7 +6,7 @@
 		echo $this->Form->input('id');
 		echo $this->Form->input('start');
 		echo $this->Form->input('end');
-		echo $this->Form->input('active');
+		echo $this->Form->input('active',array('options' => array('1' => 'si', '0' => 'no')));
 	?>
 	</fieldset>
 <?php echo $this->Form->end(__('Submit')); ?>
