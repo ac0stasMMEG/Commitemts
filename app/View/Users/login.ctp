@@ -28,8 +28,12 @@
 								<div class="form-group">
 								<?php echo $this->Form->input('User.password' ,array('class'=>'form-control form-control-user')); ?>
 								</div>
+								<div class="form-group">
+                        			<?php $this->Captcha->render(array('type' => 'image')); ?><br><br>
+                   			 	</div>
 								<?php echo $this->Form->end('Login'); ?>
 							</form>
+							
 							<hr>
 						</div>
 			</div>
@@ -40,3 +44,8 @@
 </div>
 
 </div>
+<script>
+    jQuery('.creload').on('click', function() {
+        location.reload();
+    });
+</script>

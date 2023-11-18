@@ -31,6 +31,7 @@ $cakeVersion = __d('cake_dev', 'CakePHP %s', Configure::version())
 		//echo $this->Html->css('cake.generic');
 		echo $this->Html->css('sb-admin-2');
 		echo $this->Html->css('sb-admin-2.min');
+		echo $this->Html->script('jquery.js');
 		echo $this->fetch('meta');
 		echo $this->fetch('css');
 		echo $this->fetch('script');

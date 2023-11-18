@@ -13,7 +13,7 @@ class UsersController extends AppController {
  *
  * @var array
  */
-	public $components = array('Paginator');
+public $components = array('Paginator', 'Captcha.Captcha'=>array('field'=>'security_code'));
 
 /**
  * index method
@@ -116,13 +116,36 @@ class UsersController extends AppController {
  */
 	public function login() {
 		if ($this->request->is('post')) {
-			if ($this->Auth->login()) {
+			$captchaCode = $this->Captcha->getCode('Signup.security_code');
+            $captchaInsert = strtolower($this->request->data['Signup']['security_code']); 
+            
+            if (($this->Auth->login()) AND ($captchaCode === $captchaInsert)) {
 				$this->Session->setFlash(__('Welcome.'));
 				return $this->redirect(array('action' => 'home'));
+			}else{
+				$this->Session->setFlash(__('Your username or password was incorrect.'), 'flash/error');
+				$this->redirect(array('action' => 'logout'));
 			}
-			$this->Session->setFlash(__('Your username or password was incorrect.'));
 		}
 	}
+
+
+	/**
+ * captcha method
+ *
+ * @return void
+ */    
+public function captcha()	{
+
+	$this->autoRender = false;
+	$this->layout='ajax';
+
+	if(!isset($this->Captcha))	{ //if you didn't load in the header
+		$this->Captcha = $this->Components->load('Captcha.Captcha'); //load it
+	}
+	
+	$this->Captcha->create();
+}
 
 /**
  * logout method
@@ -169,7 +192,7 @@ class UsersController extends AppController {
  */
 	public function beforeFilter() {
 		parent::beforeFilter();
-		$this->Auth->allow('initDB', 'logout', 'home'); // We can remove this line after we're finished
+		$this->Auth->allow('initDB', 'logout', 'home', 'captcha'); // We can remove this line after we're finished
 	}
 
 /**
