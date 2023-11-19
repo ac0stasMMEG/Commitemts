@@ -142,4 +142,103 @@ class CommitmentsController extends AppController {
 		}
 		return $this->redirect(array('action' => 'index'));
 	}
+
+/**
+ * get_status method
+ *
+ * @throws NotFoundException
+ * @param string $id
+ * @return void
+ */
+	public function get_status($id = null) {
+
+		$this->loadModel('Approval');
+
+		$ministryId = $this->Session->read('Auth.User.Person.ministry_id');
+		$answers = $this->Commitment->Answer->find('all', array('conditions' => array('Answer.commitment_id' => $id, 'Answer.ministry_id' => $ministryId))); //debug(count($answers));
+
+		$answerBlank = $this->Commitment->Answer->find('first', array('conditions' => array('Answer.commitment_id' => $id, 'Answer.ministry_id' => $ministryId, 'Answer.name' => ''))); //debug($answerBlank);
+
+		$approval = $this->Approval->field('status', array('approval_type_id' => '66ee3361-1ec0-4532-94a0-5834e043f920', 'ministry_id' => $ministryId));
+
+		$this->set(compact('answers', 'answerBlank', 'approval'));
+		
+		$this->render('/Elements/status', 'ajax');
+
+	}
+
+/**
+ * get_buttons method
+ *
+ * @throws NotFoundException
+ * @param string $id
+ * @return void
+ */
+	public function get_buttons($id = null, $type = null) {
+
+		$this->loadModel('Approval');
+
+		$ministryId = $this->Session->read('Auth.User.Person.ministry_id');
+		$answers = $this->Commitment->Answer->find('all', array('conditions' => array('Answer.commitment_id' => $id, 'Answer.ministry_id' => $ministryId))); //debug(count($answers));
+
+		$approval = $this->Approval->field('status', array('approval_type_id' => '66ee3361-1ec0-4532-94a0-5834e043f920', 'ministry_id' => $ministryId));
+
+		$this->set(compact('answers', 'id', 'type', 'approval'));
+		
+		$this->render('/Elements/buttons', 'ajax');
+
+	}
+
+/**
+ * get_buttons method
+ *
+ * @throws NotFoundException
+ * @param string $id
+ * @return void
+ */
+	public function get_button_send() {
+
+		$this->loadModel('Approval');
+
+		$ministryId = $this->Session->read('Auth.User.Person.ministry_id');
+		$transversalCommitments = $this->Commitment->find('list', array('fields' => array('id', 'id'), 'conditions' => array('ministry_id' => NULL))); //debug($transversalCommitments); //exit;
+
+		$countTransversal = count($transversalCommitments); //debug($countTransversal);
+
+		foreach($transversalCommitments as $transversalId):
+
+			$answers = $this->Commitment->Answer->field('id', array('Answer.name' => '', 'commitment_id' => $transversalId, 'Answer.ministry_id' => $ministryId));
+
+			$answersExist = $this->Commitment->Answer->field('id', array('commitment_id' => $transversalId, 'Answer.ministry_id' => $ministryId));
+
+			if(empty($answers) AND !empty($answersExist)):
+				$countTransversal--;
+			endif;
+
+		endforeach; //debug($countTransversal);
+
+		$sectoralCommitments = $this->Commitment->find('list', array('fields' => array('id', 'id'),'conditions' => array('Commitment.ministry_id' => $ministryId), 'order' => array('order' => 'ASC'))); //debug($this->Session->read('Auth.User')); exit;
+		$totalSectoral = $this->Commitment->find('all', array('conditions' => array('Commitment.ministry_id' => $ministryId), 'group' => array('category_id')));
+
+		$countSectoral = count($sectoralCommitments); //debug($countSectoral);
+
+		foreach($sectoralCommitments as $sectoralId):
+
+			$answers = $this->Commitment->Answer->field('id', array('Answer.name' => '', 'commitment_id' => $sectoralId, 'Answer.ministry_id' => $ministryId));
+
+			$answersExist = $this->Commitment->Answer->field('id', array('commitment_id' => $sectoralId, 'Answer.ministry_id' => $ministryId));
+
+			if(empty($answers) AND !empty($answersExist)):
+				$countSectoral--;
+			endif;
+
+		endforeach; //debug($countSectoral);
+
+		$approval = $this->Approval->field('status', array('approval_type_id' => '66ee3361-1ec0-4532-94a0-5834e043f920', 'ministry_id' => $ministryId));
+
+		$this->set(compact('countTransversal', 'countSectoral', 'totalSectoral', 'approval'));
+		
+		$this->render('/Elements/button_send', 'ajax');
+
+	}
 }

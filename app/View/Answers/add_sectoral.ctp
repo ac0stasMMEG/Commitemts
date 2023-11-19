@@ -1,7 +1,7 @@
 <div class="answers">
 	<?php echo $this->Form->create('Answer'); ?>
 	<fieldset>
-		<legend><?php echo __('Ministerial Transversal Gender Commitments '); ?></legend>
+		<legend><?php echo __('Ministerial Sectoral Gender Commitments '); ?></legend>
 		<h3><?php echo $commitment['Commitment']['name']; ?></h3>
 		<table>
 			<?php $count = 0; ?>
@@ -22,10 +22,10 @@
 								echo $this->Form->hidden($count.'.period', array('value' => $year));	
 
 								if($question['Question']['order'] == 1):
-									echo $this->Form->input($count.'.name', array('label' => false, 'value' => $year, 'type' => $question['QuestionType']['name']));
+									echo $this->Form->input($count.'.name', array('label' => false, 'value' => $year, 'type' => $question['Question']['QuestionType']['name']));
 								else:
-									if($question['QuestionType']['name'] == 'option'):
-										$data = explode("/", $question['QuestionType']['options']);
+									if($question['Question']['QuestionType']['name'] == 'option'):
+										$data = explode("/", $question['Question']['QuestionType']['options']);
 
 										foreach($data as $name):
 											$options[$name] = $name;
@@ -33,7 +33,7 @@
 
 										echo $this->Form->input($count.'.name', array('label' => false, 'options' => $options, 'empty' => __('Select an option ...'), 'default' => $value));
 									else:
-										echo $this->Form->input($count.'.name', array('label' => false, 'type' => $question['QuestionType']['name'], 'value' => $value));
+										echo $this->Form->input($count.'.name', array('label' => false, 'type' => $question['Question']['QuestionType']['name'], 'value' => $value));
 									endif;
 								endif;
 

@@ -8,7 +8,6 @@
 			<th><?php echo $this->Paginator->sort('ministry_id'); ?></th>
 			<th><?php echo $this->Paginator->sort('name'); ?></th>
 			<th><?php echo $this->Paginator->sort('order'); ?></th>
-			<th><?php echo $this->Paginator->sort('year'); ?></th>
 			<th><?php echo $this->Paginator->sort('created'); ?></th>
 			<th><?php echo $this->Paginator->sort('modified'); ?></th>
 			<th class="actions"><?php echo __('Actions'); ?></th>
@@ -26,7 +25,6 @@
 		</td>
 		<td><?php echo h($commitment['Commitment']['name']); ?>&nbsp;</td>
 		<td><?php echo h($commitment['Commitment']['order']); ?>&nbsp;</td>
-		<td><?php echo h($commitment['Commitment']['year']); ?>&nbsp;</td>
 		<td><?php echo h($commitment['Commitment']['created']); ?>&nbsp;</td>
 		<td><?php echo h($commitment['Commitment']['modified']); ?>&nbsp;</td>
 		<td class="actions">

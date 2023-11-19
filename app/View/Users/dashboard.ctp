@@ -6,9 +6,8 @@
 		<?php if($groupId == '1'): ?>
 			<li><?php echo $this->Html->link(__('List Category'), array('controller' => 'categories', 'action' => 'index')); ?></li>
 			<li><?php echo $this->Html->link(__('List Periods'), array('controller' => 'periods', 'action' => 'index')); ?> </li>
-			<li><?php echo $this->Html->link(__('List Users'), array('controller' => 'users', 'action' => 'index')); ?> </li>
-			<li><?php echo $this->Html->link(__('List Groups'), array('controller' => 'groups', 'action' => 'index')); ?> </li>
-			<li><?php echo $this->Html->link(__('List Commitments'), array('controller' => 'commitments', 'action' => 'add')); ?> </li>
+			<li><?php echo $this->Html->link(__('List Commitments'), array('controller' => 'commitments', 'action' => 'index')); ?> </li>
+			<li><?php echo $this->Html->link(__('List Commitments by Questions'), array('controller' => 'category_questions', 'action' => 'index')); ?> </li>
 		<?php elseif($groupId == '2'): ?>
 			<li><?php echo $this->Html->link(__('Formulacion'), array('controller' => 'commitments', 'action' => 'index_sectoral')); ?></li>
 		<?php endif; ?>

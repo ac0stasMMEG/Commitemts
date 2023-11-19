@@ -4,6 +4,7 @@ App::uses('AppModel', 'Model');
  * Ministry Model
  *
  * @property Answer $Answer
+ * @property Approval $Approval
  * @property Commitment $Commitment
  * @property Person $Person
  */
@@ -44,6 +45,19 @@ class Ministry extends AppModel {
 	public $hasMany = array(
 		'Answer' => array(
 			'className' => 'Answer',
+			'foreignKey' => 'ministry_id',
+			'dependent' => false,
+			'conditions' => '',
+			'fields' => '',
+			'order' => '',
+			'limit' => '',
+			'offset' => '',
+			'exclusive' => '',
+			'finderQuery' => '',
+			'counterQuery' => ''
+		),
+		'Approval' => array(
+			'className' => 'Approval',
 			'foreignKey' => 'ministry_id',
 			'dependent' => false,
 			'conditions' => '',

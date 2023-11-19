@@ -75,9 +75,9 @@ class AnswersController extends AppController {
 				$this->Flash->error(__('The answer could not be saved. Please, try again.'));
 			}
 		}
-		
+		$categoryId = $this->Answer->Commitment->field('category_id', array('id' => $commitmentId));
 		$ministryId = $this->Session->read('Auth.User.Person.ministry_id');
-		$questions = $this->Answer->Question->find('all', array('conditions' => array('form_type_id' => 'ee29cca5-f926-4ae9-8a0d-0f1f505d3a0c'), 'order' => array('order' => 'ASC'))); //debug($questions); exit;
+		$questions = $this->Answer->Question->CategoryQuestion->find('all', array('recursive' => 2, 'conditions' => array('category_id' => $categoryId), 'order' => array('order' => 'ASC'))); //debug($questions); exit;
 		$periodStart = $this->Answer->Commitment->Category->Period->field('start', array('active' => 1));
 		$periodEnd = $this->Answer->Commitment->Category->Period->field('end', array('active' => 1));
 		$commitment = $this->Answer->Commitment->find('first', array('conditions' => array('Commitment.id' => $commitmentId)));
@@ -100,7 +100,7 @@ class AnswersController extends AppController {
 		}
 
 		$ministryId = $this->Session->read('Auth.User.Person.ministry_id');
-		$questions = $this->Answer->Question->find('all', array('conditions' => array('form_type_id' => 'a224202a-cbd2-41a7-91c9-ae4897ada42a'), 'order' => array('order' => 'ASC'))); //debug($questions); exit;
+		$questions = $this->Answer->Question->CategoryQuestion->find('all', array('recursive' => 2, 'conditions' => array('category_id' => '3ad3c4b7-57de-4f22-a465-b9718995b55a'), 'order' => array('order' => 'ASC'))); //debug($questions); exit;
 		$periodStart = $this->Answer->Commitment->Category->Period->field('start', array('active' => 1));
 		$periodEnd = $this->Answer->Commitment->Category->Period->field('end', array('active' => 1));
 		$commitment = $this->Answer->Commitment->find('first', array('conditions' => array('Commitment.id' => $commitmentId)));
@@ -153,6 +153,27 @@ class AnswersController extends AppController {
 			$this->Flash->error(__('The answer could not be deleted. Please, try again.'));
 		}
 		return $this->redirect(array('action' => 'index'));
+	}
+
+/**
+ * delete method
+ *
+ * @throws NotFoundException
+ * @param string $id
+ * @return void
+ */
+	public function delete_commitment($id = null) {
+
+		$ministryId = $this->Session->read('Auth.User.Person.ministry_id');
+		$delete = $this->Answer->deleteAll(array('Answer.commitment_id' => $id, 'Answer.ministry_id' => $ministryId));
+
+		if ($delete) {
+			$this->Flash->success(__('The answer has been deleted.'));
+		} else {
+			$this->Flash->error(__('The answer could not be deleted. Please, try again.'));
+		}
+
+		return $this->redirect(array('controller' => 'commitments', 'action' => 'index_sectoral'));
 	}
 
 /**

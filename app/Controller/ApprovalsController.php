@@ -1,0 +1,120 @@
+<?php
+App::uses('AppController', 'Controller');
+/**
+ * Approvals Controller
+ *
+ * @property Approval $Approval
+ * @property PaginatorComponent $Paginator
+ * @property SessionComponent $Session
+ * @property FlashComponent $Flash
+ */
+class ApprovalsController extends AppController {
+
+/**
+ * Components
+ *
+ * @var array
+ */
+	public $components = array('Paginator', 'Session', 'Flash');
+
+/**
+ * index method
+ *
+ * @return void
+ */
+	public function index() {
+		$this->Approval->recursive = 0;
+		$this->set('approvals', $this->Paginator->paginate());
+	}
+
+/**
+ * view method
+ *
+ * @throws NotFoundException
+ * @param string $id
+ * @return void
+ */
+	public function view($id = null) {
+		if (!$this->Approval->exists($id)) {
+			throw new NotFoundException(__('Invalid approval'));
+		}
+		$options = array('conditions' => array('Approval.' . $this->Approval->primaryKey => $id));
+		$this->set('approval', $this->Approval->find('first', $options));
+	}
+
+/**
+ * add method
+ *
+ * @return void
+ */
+	public function add() {
+		if ($this->request->is('post')){
+
+			$ministryId = $this->Session->read('Auth.User.Person.ministry_id');
+			$personId = $this->Session->read('Auth.User.Person.id');
+			$level = 1;
+
+			$this->request->data['approval_type_id'] = '66ee3361-1ec0-4532-94a0-5834e043f920';
+			$this->request->data['ministry_id'] = $ministryId;
+			$this->request->data['person_id'] = $personId;
+			$this->request->data['level'] = $level;
+			$this->request->data['status'] = 1;
+
+			$this->Approval->create();
+			if ($this->Approval->save($this->request->data)) {
+				$this->Flash->success(__('The approval has been saved.'));
+			}else{
+				$this->Flash->error(__('The approval could not be saved. Please, try again.'));
+			}
+			return $this->redirect(array('controller' => 'commitments', 'action' => 'index_sectoral'));
+		}
+	}
+
+/**
+ * edit method
+ *
+ * @throws NotFoundException
+ * @param string $id
+ * @return void
+ */
+	public function edit($id = null) {
+		if (!$this->Approval->exists($id)) {
+			throw new NotFoundException(__('Invalid approval'));
+		}
+		if ($this->request->is(array('post', 'put'))) {
+			if ($this->Approval->save($this->request->data)) {
+				$this->Flash->success(__('The approval has been saved.'));
+				return $this->redirect(array('action' => 'index'));
+			} else {
+				$this->Flash->error(__('The approval could not be saved. Please, try again.'));
+			}
+		} else {
+			$options = array('conditions' => array('Approval.' . $this->Approval->primaryKey => $id));
+			$this->request->data = $this->Approval->find('first', $options);
+		}
+		$approvalTypes = $this->Approval->ApprovalType->find('list');
+		$people = $this->Approval->Person->find('list');
+		$ministries = $this->Approval->Ministry->find('list');
+		$this->set(compact('approvalTypes', 'people', 'ministries'));
+	}
+
+/**
+ * delete method
+ *
+ * @throws NotFoundException
+ * @param string $id
+ * @return void
+ */
+	public function delete($id = null) {
+		if (!$this->Approval->exists($id)) {
+			throw new NotFoundException(__('Invalid approval'));
+		}
+		$this->request->allowMethod('post', 'delete');
+		if ($this->Approval->delete($id)) {
+			$this->Flash->success(__('The approval has been deleted.'));
+		} else {
+			$this->Flash->error(__('The approval could not be deleted. Please, try again.'));
+		}
+		return $this->redirect(array('action' => 'index'));
+	}
+}

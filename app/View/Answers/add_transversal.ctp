@@ -26,9 +26,9 @@
 								echo $this->Form->hidden($count.'.period', array('value' => $year));
 
 								if($question['Question']['order'] == 1):
-									echo $this->Form->input($count.'.name', array('label' => false, 'value' => $year, 'type' => $question['QuestionType']['name']));
+									echo $this->Form->input($count.'.name', array('label' => false, 'value' => $year, 'type' => $question['Question']['QuestionType']['name']));
 								else:
-									echo $this->Form->input($count.'.name', array('label' => false, 'type' => $question['QuestionType']['name'], 'value' => $value));
+									echo $this->Form->input($count.'.name', array('label' => false, 'type' => $question['Question']['QuestionType']['name'], 'value' => $value));
 								endif;
 
 								$count++;	

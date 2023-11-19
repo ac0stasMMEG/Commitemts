@@ -6,6 +6,7 @@ App::uses('AppModel', 'Model');
  * @property Category $ParentCategory
  * @property Period $Period
  * @property Category $ChildCategory
+ * @property CategoryQuestion $CategoryQuestion
  * @property Commitment $Commitment
  */
 class Category extends AppModel {
@@ -88,6 +89,19 @@ class Category extends AppModel {
 		'ChildCategory' => array(
 			'className' => 'Category',
 			'foreignKey' => 'parent_id',
+			'dependent' => false,
+			'conditions' => '',
+			'fields' => '',
+			'order' => '',
+			'limit' => '',
+			'offset' => '',
+			'exclusive' => '',
+			'finderQuery' => '',
+			'counterQuery' => ''
+		),
+		'CategoryQuestion' => array(
+			'className' => 'CategoryQuestion',
+			'foreignKey' => 'category_id',
 			'dependent' => false,
 			'conditions' => '',
 			'fields' => '',
