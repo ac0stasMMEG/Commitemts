@@ -1,5 +1,6 @@
 <?php
 App::uses('AppController', 'Controller');
+App::uses('CakeEmail', 'Network/Email');
 /**
  * Approvals Controller
  *
@@ -62,6 +63,7 @@ class ApprovalsController extends AppController {
 
 			$this->Approval->create();
 			if ($this->Approval->save($this->request->data)) {
+				$this->send_email('acortes@mmeg.cl', $level,1);
 				$this->Flash->success(__('The approval has been saved.'));
 			}else{
 				$this->Flash->error(__('The approval could not be saved. Please, try again.'));
@@ -116,5 +118,34 @@ class ApprovalsController extends AppController {
 			$this->Flash->error(__('The approval could not be deleted. Please, try again.'));
 		}
 		return $this->redirect(array('action' => 'index'));
+	}
+
+	/**
+ * send_email method
+ *
+ * @throws NotFoundException
+ * @throws MethodNotAllowedException
+ * @param string $id
+ * @return void
+ */
+	public function send_email($to = null, $level = null, $status = null) {
+
+		if(($status == 1) AND ($level == 1)):
+			$subject = 'Envío de Compromisos ministeriales de Género para revisión';
+			$message = 'Estimada Sectorialista.<br><br>Se hace envío de la formulación de Compromisos Ministeriales de Género del para vuestra revisión y retroalimentación.<br><br>Saludos cordiales<br>Asesora Ministerial';
+		endif;
+
+		$Email = new CakeEmail();
+
+		$Email->config('smtp')
+			->emailFormat('html')
+			->template('default')
+			->to($to)
+			->subject($subject); 
+		if($Email->send($message)){
+			// Acción
+		} else  { //debug('no enviado');
+			$this->Session->setFlash(__('Problem during sending email.'), 'flash/error');
+		} 
 	}
 }
