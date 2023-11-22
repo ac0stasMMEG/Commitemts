@@ -18,8 +18,8 @@
  * @license       https://opensource.org/licenses/mit-license.php MIT License
  */
 
-//setLocale(LC_ALL, 'deu');
-//Configure::write('Config.language', 'deu');
+setLocale(LC_ALL, 'spa');
+Configure::write('Config.language', 'spa');
 
 /**
  * CakePHP Debug Level:
