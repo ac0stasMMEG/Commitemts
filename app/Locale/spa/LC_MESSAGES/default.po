@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2023-11-22 18:35-0300\n"
+"PO-Revision-Date: 2023-11-22 18:45-0300\n"
 "Last-Translator: \n"
 "Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
 "Language: es_CL\n"
@@ -1020,7 +1020,7 @@ msgstr "¿Estas segura(o) de eliminar este compromiso? "
 
 #: View/Elements/status.ctp:4
 msgid "in Review"
-msgstr ""
+msgstr "En revision"
 
 #: View/Elements/status.ctp:8
 msgid "Blank"
@@ -1101,7 +1101,7 @@ msgstr "Nuevo usuario"
 
 #: View/Groups/edit.ctp:4 View/Groups/view.ctp:29
 msgid "Edit Group"
-msgstr ""
+msgstr "Editar grupo"
 
 #: View/Groups/index.ctp:2
 msgid "Groups"
@@ -1110,7 +1110,7 @@ msgstr "Grupos"
 #: View/Groups/index.ctp:46 View/Groups/view.ctp:32 View/Users/add.ctp:22
 #: View/Users/edit.ctp:24 View/Users/index.ctp:60 View/Users/view.ctp:51
 msgid "New Group"
-msgstr ""
+msgstr "Nuevo grupo"
 
 #: View/Groups/view.ctp:2 View/Users/view.ctp:14
 msgid "Group"
@@ -1126,7 +1126,7 @@ msgstr ""
 
 #: View/Groups/view.ctp:44 View/People/view.ctp:171
 msgid "Group Id"
-msgstr ""
+msgstr "Id de grupo"
 
 #: View/Groups/view.ctp:45 View/People/view.ctp:172 View/Users/view.ctp:19
 msgid "Username"
@@ -1142,11 +1142,11 @@ msgstr ""
 
 #: View/Ministries/add.ctp:4
 msgid "Add Ministry"
-msgstr ""
+msgstr "Agregar sector"
 
 #: View/Ministries/edit.ctp:4 View/Ministries/view.ctp:29
 msgid "Edit Ministry"
-msgstr ""
+msgstr "Editar sector"
 
 #: View/Ministries/index.ctp:2
 msgid "Ministries"
@@ -1332,11 +1332,11 @@ msgstr "Usuarios"
 
 #: View/Users/view.ctp:2
 msgid "User"
-msgstr ""
+msgstr "Usuario"
 
 #: View/Users/view.ctp:45
 msgid "Delete User"
-msgstr ""
+msgstr "Eliminar usuario"
 
 #: Model/Answer.php:validation for field question_id;validation
 #: commitment_id;validation ministry_id Model/Approval.php:validation
