@@ -57,7 +57,7 @@ class QuestionsController extends AppController {
 				$this->Flash->error(__('The question could not be saved. Please, try again.'));
 			}
 		}
-		$questionTypes = $this->Question->QuestionType->find('list');
+		$questionTypes = $this->Question->QuestionType->find('list', array('fields' => array('id', 'full_name')));
 		$formTypes = $this->Question->FormType->find('list');
 		$this->set(compact('questionTypes', 'formTypes'));
 	}
@@ -84,7 +84,7 @@ class QuestionsController extends AppController {
 			$options = array('conditions' => array('Question.' . $this->Question->primaryKey => $id));
 			$this->request->data = $this->Question->find('first', $options);
 		}
-		$questionTypes = $this->Question->QuestionType->find('list');
+		$questionTypes = $this->Question->QuestionType->find('list', array('fields' => array('id', 'full_name')));
 		$formTypes = $this->Question->FormType->find('list');
 		$this->set(compact('questionTypes', 'formTypes'));
 	}

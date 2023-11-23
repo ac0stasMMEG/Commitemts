@@ -1,5 +1,4 @@
 <?php
-
 	CakePlugin::load('DebugKit');
 	CakePlugin::load('Captcha');
 	CakePlugin::load('AclExtras');

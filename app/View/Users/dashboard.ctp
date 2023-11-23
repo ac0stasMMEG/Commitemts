@@ -9,7 +9,7 @@
 			<li><?php echo $this->Html->link(__('List Commitments'), array('controller' => 'commitments', 'action' => 'index')); ?> </li>
 			<li><?php echo $this->Html->link(__('List Commitments by Questions'), array('controller' => 'category_questions', 'action' => 'index')); ?> </li>
 		<?php elseif($groupId == '2'): ?>
-			<li><?php echo $this->Html->link(__('Formulacion'), array('controller' => 'commitments', 'action' => 'index_sectoral')); ?></li>
+			<li><?php echo $this->Html->link(__('Formulation'), array('controller' => 'commitments', 'action' => 'index_sectoral')); ?></li>
 		<?php endif; ?>
 
 		<li><?php echo $this->Html->link(__('Landing Page'), array('controller' => 'users', 'action' => 'home')); ?></li>

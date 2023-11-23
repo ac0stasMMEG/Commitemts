@@ -7,6 +7,10 @@ App::uses('AppModel', 'Model');
  */
 class QuestionType extends AppModel {
 
+	var $virtualFields = array(
+		'full_name' => "CONCAT(QuestionType.name, ' (', QuestionType.limit, ') :', QuestionType.options)"
+	);
+
 /**
  * Display field
  *

@@ -28,7 +28,17 @@
 								if($question['Question']['order'] == 1):
 									echo $this->Form->input($count.'.name', array('label' => false, 'value' => $year, 'type' => $question['Question']['QuestionType']['name']));
 								else:
-									echo $this->Form->input($count.'.name', array('label' => false, 'type' => $question['Question']['QuestionType']['name'], 'value' => $value));
+									if($question['Question']['QuestionType']['name'] == 'option'):
+										$data = explode("/", $question['Question']['QuestionType']['options']);
+
+										foreach($data as $name):
+											$options[$name] = $name;
+										endforeach;
+
+										echo $this->Form->input($count.'.name', array('label' => false, 'options' => $options, 'empty' => __('Select an option ...'), 'default' => $value));
+									else:
+										echo $this->Form->input($count.'.name', array('label' => false, 'type' => $question['Question']['QuestionType']['name'], 'value' => $value));
+									endif;
 								endif;
 
 								$count++;	
