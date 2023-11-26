@@ -14,7 +14,7 @@
  * @license       https://opensource.org/licenses/mit-license.php MIT License
  */
 
-//$cakeDescription = __d('cake_dev', 'CakePHP: the rapid development php framework');
+$cakeDescription = __d('cake_dev', 'CakePHP: the rapid development php framework');
 $cakeVersion = __d('cake_dev', 'CakePHP %s', Configure::version())
 ?>
 <!DOCTYPE html>
@@ -38,21 +38,21 @@ $cakeVersion = __d('cake_dev', 'CakePHP %s', Configure::version())
 	?>
 </head>
 <body>
-	<div id="container"><!--
+	<div id="container">
 	<nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
 		<div>Compromisos ministeriales 2023-2026</div>
 	</nav>
--->
+	
 		<div id="content">
 		<div class="container-fluid">
-			<?php //echo $this->Flash->render(); ?>
-			<?php echo $this->Session->Flash(); ?>
+			<?php echo $this->Flash->render(); ?>
+
 			<?php echo $this->fetch('content'); ?>
 		</div>
 		<div id="footer">
 		</div>
 		</div>
 	</div>
-	<?php //echo $this->element('sql_dump'); ?>
+	<?php echo $this->element('sql_dump'); ?>
 </body>
 </html>

@@ -1,159 +1,62 @@
-
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="">
-
-    <title>SB Admin 2 - Tables</title>
-
-    <!-- Custom fonts for this template -->
-    <link href="../vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
-    <link
-        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
-        rel="stylesheet">
-
-    <!-- Custom styles for this template -->
-    <link href="../css/sb-admin-2.min.css" rel="stylesheet">
-    <?php $groupId = $this->Session->read('Auth.User.group_id');?>
-    <!-- Custom styles for this page -->
-    <link rel="stylesheet" href="../vendor/datatables/dataTables.bootstrap4.min.css" type="text/css">
-    <link rel="stylesheet" href="../vendor/datatables/dataTables.bootstrap4.min.js" type="text/css">
-    
-
-
-</head>
-<body id="page-top">
-
-    <!-- Page Wrapper -->
-    <div id="wrapper">
-
-
-
-
-
-
-
-
-
-            
-            
-
-
-           
-
-           
-
-            <!-- Divider -->
-            <hr class="sidebar-divider d-none d-md-block">
-
-            <!-- Sidebar Toggler (Sidebar) -->
-            <div class="text-center d-none d-md-inline">
-                <button class="rounded-circle border-0" id="sidebarToggle"></button>
-            </div>
-
-        </ul>
-        <!-- End of Sidebar -->
-
-        <!-- Content Wrapper -->
-        <div id="content-wrapper" class="d-flex flex-column">
-
-            <!-- Main Content -->
-            <div id="content">
-
-                <!-- Topbar -->
-                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
-
-                    <!-- Sidebar Toggle (Topbar) -->
-                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
-                        <i class="fa fa-bars"></i>
-                    </button>
-
-
-
-                    
-
-                </nav>
-
-                <!-- Begin Page Content -->
-                <div class="container-fluid">
-                <h1 class="h3 mb-2 text-gray-800"><?php //echo $ministryName; ?></h1>
-                    <!-- Page Heading -->
-                                         
-           <!-- DataTables Example -->
-                    <div class="card shadow mb-4">
-                        <div class="card-header py-3">
-                            <h6 class="m-0 font-weight-bold text-primary"><?php echo __('Person'); ?></h6>
-                        </div>
-            <div class="card-body">
-            <div class="table-responsive">
-         
-
-<table class="table table-bordered"  width="100%" cellspacing="0">
-
 <div class="people view">
-
-				<tr>
-					<th><?php echo __('Id'); ?></th>
-					<th><?php echo h($person['Person']['id']); ?></th>
-				</tr>
-                <tr>
-					<th><?php echo __('Parent Person'); ?></th>
-					<th><?php echo $this->Html->link($person['ParentPerson']['name'], array('controller' => 'people', 'action' => 'view', $person['ParentPerson']['id'])); ?></th>
-			    </tr>
-				<tr>
-					<th><?php echo __('Ministry'); ?></th>
-					<th><?php echo $this->Html->link($person['Ministry']['name'], array('controller' => 'ministries', 'action' => 'view', $person['Ministry']['id'])); ?></th>
-				</tr>
-                <tr>
-					<th><?php echo __('Name'); ?></th>
-					<th><?php echo h($person['Person']['name']); ?></th>
-			    </tr>  
-				<tr>
-					<th><?php echo __('Lastname'); ?></th>
-					<th><?php echo h($person['Person']['lastname']); ?></th>
-				</tr>
-                <tr>
-					<th><?php echo __('Email'); ?></th>
-					<th><?php echo h($person['Person']['email']); ?></th>
-			    </tr>   
-                <tr>
-					<th><?php echo __('Phone'); ?></th>
-					<th><?php echo h($person['Person']['phone']); ?></th>
-				</tr>                 
-				<tr>
-		<td><?php echo __('Run'); ?></td>
-		<td>
+<h2><?php echo __('Person'); ?></h2>
+	<dl>
+		<dt><?php echo __('Id'); ?></dt>
+		<dd>
+			<?php echo h($person['Person']['id']); ?>
+			&nbsp;
+		</dd>
+		<dt><?php echo __('Parent Person'); ?></dt>
+		<dd>
+			<?php echo $this->Html->link($person['ParentPerson']['name'], array('controller' => 'people', 'action' => 'view', $person['ParentPerson']['id'])); ?>
+			&nbsp;
+		</dd>
+		<dt><?php echo __('Ministry'); ?></dt>
+		<dd>
+			<?php echo $this->Html->link($person['Ministry']['name'], array('controller' => 'ministries', 'action' => 'view', $person['Ministry']['id'])); ?>
+			&nbsp;
+		</dd>
+		<dt><?php echo __('Name'); ?></dt>
+		<dd>
+			<?php echo h($person['Person']['name']); ?>
+			&nbsp;
+		</dd>
+		<dt><?php echo __('Lastname'); ?></dt>
+		<dd>
+			<?php echo h($person['Person']['lastname']); ?>
+			&nbsp;
+		</dd>
+		<dt><?php echo __('Email'); ?></dt>
+		<dd>
+			<?php echo h($person['Person']['email']); ?>
+			&nbsp;
+		</dd>
+		<dt><?php echo __('Phone'); ?></dt>
+		<dd>
+			<?php echo h($person['Person']['phone']); ?>
+			&nbsp;
+		</dd>
+		<dt><?php echo __('Run'); ?></dt>
+		<dd>
 			<?php echo h($person['Person']['run']); ?>
-		</td>
-		</tr>
-		<tr>
-		<td><?php echo __('Div'); ?></td>
-		<td>
+			&nbsp;
+		</dd>
+		<dt><?php echo __('Div'); ?></dt>
+		<dd>
 			<?php echo h($person['Person']['div']); ?>
 			&nbsp;
-		</td>
-		</tr>
-		<tr>
-		<td><?php echo __('Created'); ?></td>
-		<td>
+		</dd>
+		<dt><?php echo __('Created'); ?></dt>
+		<dd>
 			<?php echo h($person['Person']['created']); ?>
 			&nbsp;
-		</td>
-		</tr>
-		<tr>
-		<td><?php echo __('Modified'); ?></td>
-		<td>
+		</dd>
+		<dt><?php echo __('Modified'); ?></dt>
+		<dd>
 			<?php echo h($person['Person']['modified']); ?>
 			&nbsp;
-		</td>
-		</tr>
-</table>
+		</dd>
+	</dl>
 </div>
 <div class="actions">
 	<h3><?php echo __('Actions'); ?></h3>
@@ -297,62 +200,3 @@
 		</ul>
 	</div>
 </div>
-
-
-</table>
-
-</div>
-</div>
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-
-
-
-
-<!-- /.container-fluid -->
-
-</div>
-<!-- End of Main Content -->
-
-</div>
-<!-- End of Content Wrapper -->
-
-</div>
-<!-- End of Page Wrapper -->
-
-
-
-<!-- Bootstrap core JavaScript-->
-<script src="../../vendor/jquery/jquery.min.js"></script>
-<script src="../../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-
-<!-- Core plugin JavaScript-->
-<script src="../../vendor/jquery-easing/jquery.easing.min.js"></script>
-
-<!-- Custom scripts for all pages-->
-<script src="../../js/sb-admin-2.min.js"></script>
-
-<!-- Page level plugins -->
-<script src="../../vendor/datatables/jquery.dataTables.min.js"></script>
-<script src="../../vendor/datatables/dataTables.bootstrap4.min.js"></script>
-
-<!-- Page level custom scripts -->
-<script src="../../js/demo/chart-area-demo.js"></script>
-<script src="../../js/demo/chart-pie-demo.js"></script>
-
-<!-- Page level custom scripts -->
-<script src="../../vendor/bootstrap/js/demo/datatables-demo.js"></script>
-
-</body>
-
-</html>
-
-
-
-
