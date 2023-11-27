@@ -10,6 +10,7 @@
 			<li><?php echo $this->Html->link(__('List Category'), array('controller' => 'categories', 'action' => 'index')); ?></li>
 			<li><?php echo $this->Html->link(__('List Periods'), array('controller' => 'periods', 'action' => 'index')); ?> </li>
 			<li><?php echo $this->Html->link(__('List Commitments'), array('controller' => 'commitments', 'action' => 'index')); ?> </li>
+            <li><?php echo $this->Html->link(__('List Questions'), array('controller' => 'questions', 'action' => 'index')); ?> </li>
 			<li><?php echo $this->Html->link(__('List Commitments by Questions'), array('controller' => 'category_questions', 'action' => 'index')); ?> </li>
 		<?php elseif($groupId == '2'): ?>
 			<div class="col-xl-3 col-md-6 mb-4">

@@ -2,13 +2,13 @@
 	<?php echo $this->Form->create('Answer'); ?>
 	<fieldset>
 		<legend><?php echo __('Ministerial Transversal Gender Commitments '); ?></legend>
-		<h3><?php echo $commitment['Commitment']['name']; ?></h3>
+		<?php echo __('Commitment: ').$commitment['Commitment']['name']; ?><br><br>
 		<table class="table table-bordered" width="100%" cellspacing="0">
 			<?php $count = 0; ?>
 			<?php for($year=$periodStart;$year<=$periodEnd;$year++):?>
 				<tr>
 					<td colspan="2">
-						<h3><?php echo __('Period ').$year; ?></h3>
+						<h3><?php echo __('Period ').' '.$year; ?></h3>
 					</td>
 				</tr>
 				<?php foreach($questions as $question): ?>

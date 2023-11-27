@@ -65,7 +65,7 @@ class CategoryQuestionsController extends AppController {
 				$this->Flash->error(__('The category question could not be saved. Please, try again.'));
 			}
 		}
-		$results = $this->CategoryQuestion->Category->find('all'); //debug($categories); //exit;
+		$results = $this->CategoryQuestion->Category->find('all', array('conditions' => array('Category.id <>' => 'd78b94ff-4c85-41b0-8422-ad3d964fbfd4'))); //debug($categories); //exit;
 		$categories = Hash::combine($results, '{n}.Category.id', '{n}.Category.name','{n}.ParentCategory.name'); //debug($result); exit;
 		$results = $this->CategoryQuestion->Question->find('all', array('order' => array('order' => 'ASC')));
 		$questions = Hash::combine($results, '{n}.Question.id', '{n}.Question.name','{n}.FormType.name'); //debug($results); exit;

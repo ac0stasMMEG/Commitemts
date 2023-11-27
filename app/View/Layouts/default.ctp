@@ -51,7 +51,7 @@ $cakeVersion = __d('cake_dev', 'CakePHP %s', Configure::version())
 <body>
 	<div id="container">
 	<nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
-		<div>Compromisos ministeriales 2023-2026</div>
+		<div>Compromisos ministeriales 2023-2025</div>
 	</nav>
 	
 		<div id="content">

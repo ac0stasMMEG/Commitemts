@@ -24,7 +24,7 @@
 			<?php echo $this->Html->link($category['Period']['name'], array('controller' => 'periods', 'action' => 'view', $category['Period']['id'])); ?>
 		</td>
 		<td><?php echo h($category['Category']['name']); ?>&nbsp;</td>
-		<td><?php echo h($category['Category']['all']); ?>&nbsp;</td>
+		<td><?php echo ($category['Category']['all']) ? __('Yes') : __('No'); ?>&nbsp;</td>
 		<td><?php echo h($category['Category']['created']); ?>&nbsp;</td>
 		<td><?php echo h($category['Category']['modified']); ?>&nbsp;</td>
 		<td class="actions">
