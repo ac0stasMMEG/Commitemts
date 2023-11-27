@@ -27,11 +27,22 @@ $cakeVersion = __d('cake_dev', 'CakePHP %s', Configure::version())
 	</title>
 	<?php
 		echo $this->Html->meta('icon');
-
-		//echo $this->Html->css('cake.generic');
 		echo $this->Html->css('sb-admin-2');
 		echo $this->Html->css('sb-admin-2.min');
-		echo $this->Html->script('jquery.js');
+		echo $this->Html->css('dataTables.bootstrap4.css');
+		echo $this->Html->css('dataTables.bootstrap4.min.css');
+		echo $this->Html->script('jquery.min.js'); 
+		echo $this->Html->script('jquery.js'); 
+		echo $this->Html->script('bootstrap.bundle.min.js');
+		echo $this->Html->script('jquery.easing.min.js');
+		echo $this->Html->script('sb-admin-2.js');
+		echo $this->Html->script('jquery.dataTables.min.js');
+		echo $this->Html->script('dataTables.bootstrap4.min.js');
+		echo $this->Html->script('datatables-demo.js');
+		echo $this->Html->script('dataTables.bootstrap4.js');
+		echo $this->Html->script('jquery.dataTables.js');
+		
+
 		echo $this->fetch('meta');
 		echo $this->fetch('css');
 		echo $this->fetch('script');
@@ -50,6 +61,17 @@ $cakeVersion = __d('cake_dev', 'CakePHP %s', Configure::version())
 			<?php echo $this->fetch('content'); ?>
 		</div>
 		<div id="footer">
+		<?php echo $this->Html->script('jquery.min.js'); 
+		echo $this->Html->script('jquery.js'); 
+		echo $this->Html->script('bootstrap.bundle.min.js');
+		echo $this->Html->script('jquery.easing.min.js');
+		echo $this->Html->script('sb-admin-2.js');
+		echo $this->Html->script('jquery.dataTables.min.js');
+		echo $this->Html->script('dataTables.bootstrap4.min.js');
+		echo $this->Html->script('datatables-demo.js');
+		echo $this->fetch('script');
+		
+		?>
 		</div>
 		</div>
 	</div>

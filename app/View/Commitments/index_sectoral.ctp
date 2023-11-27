@@ -1,8 +1,11 @@
 <div class="commitments">
 	<h2><?php echo $ministryName; ?></h2>
 	<fieldset>
-		<h3><?php echo __('Transversals'); ?></h3>
-		<table class="table table-bordered" width="100%" cellspacing="0">
+	<a href="#collapseCardExample1" class="d-block card-header py-3 collapsed" data-toggle="collapse"
+        role="button" aria-expanded="false" aria-controls="collapseCardExample"><h3><?php echo __('Transversals'); ?></h3></a>
+		<div class="collapse " id="collapseCardExample1">
+                                    <div class="card-body">
+		<table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
 			<thead>
 				<tr>
 					<th><?php echo $this->Paginator->sort('order'); ?></th>
@@ -34,10 +37,15 @@
 				<?php endforeach; ?>
 			</tbody>
 		</table>
+		</div>
+</div>
 	</fieldset><hr>
 	<fieldset>
-		<h3><?php echo __('Sectorals'); ?></h3>
-		<table class="table table-bordered" width="100%" cellspacing="0">
+		<a href="#collapseCardExample" class="d-block card-header py-3 collapsed" data-toggle="collapse"
+        role="button" aria-expanded="false" aria-controls="collapseCardExample"><h3><?php echo __('Sectorals'); ?></h3> </a>
+		<div class="collapse " id="collapseCardExample">
+                                    <div class="card-body">
+		<table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
 			<thead>
 				<tr>
 					<th><?php echo __('Order'); ?></th>
@@ -82,5 +90,7 @@
 				echo $buttonSend;
 			?>
 		</div>
+	</div>
+</div>
 	</fieldset>
 </div>
