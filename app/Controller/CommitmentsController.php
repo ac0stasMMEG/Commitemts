@@ -43,8 +43,19 @@ class CommitmentsController extends AppController {
 		$transversalCommitments = $this->Commitment->find('all', array('conditions' => array('Category.all' => 1), 'order' => array('order' => 'ASC')));
 		$sectoralCommitments = $this->Commitment->find('all', array('conditions' => array('Category.all' => 0, 'Commitment.ministry_id' => $this->Session->read('Auth.User.Person.ministry_id')), 'order' => array('order' => 'ASC'))); //debug($this->Session->read('Auth.User')); exit;
 		$ministryName = $this->Commitment->Ministry->field('name', array('id' => $this->Session->read('Auth.User.Person.ministry_id')));
-
-		$this->set(compact('transversalCommitments', 'ministryName', 'sectoralCommitments'));
+		if ($this->request->is('post')) {
+			$this->Commitment->create();
+			if ($this->Commitment->save($this->request->data)) {
+				$this->Flash->success(__('The commitment has been saved.'));
+				return $this->redirect(array('action' => 'index_sectoral'));
+			} else {
+				$this->Flash->error(__('The commitment could not be saved. Please, try again.'));
+			}
+		}
+		$categories = $this->Commitment->Category->find('list', array('conditions' => array('parent_id <>' => NULL, 'all' => 0)));
+		$ministries = $this->Commitment->Ministry->find('list');
+		$ministryId = $this->Session->read('Auth.User.Person.ministry_id');
+		$this->set(compact('transversalCommitments', 'ministryName', 'sectoralCommitments','categories', 'ministries', 'ministryId'));
 	}
 
 /**
