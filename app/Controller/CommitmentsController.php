@@ -17,6 +17,10 @@ class CommitmentsController extends AppController {
  */
 	public $components = array('Paginator', 'Session', 'Flash');
 
+	public $paginate = array('Commitment'=>array(
+        'ministry_id' => '',
+    )); 
+
 /**
  * index method
  *
@@ -24,6 +28,8 @@ class CommitmentsController extends AppController {
  */
 	public function index() {
 		$this->Commitment->recursive = 0;
+		$options = array('conditions' => array('ministry_id' => NULL), 'order' => array('Commitment.order' => 'ASC'));
+		$this->Paginator->settings = $options;
 		$this->set('commitments', $this->Paginator->paginate());
 	}
 

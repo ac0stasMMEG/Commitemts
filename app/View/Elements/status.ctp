@@ -30,4 +30,4 @@
     $text = __('Enviado');*/
 ?>
 
-<span class="<?php echo $style; ?>"><?php echo $text; ?></span>
+<span class="badge badge-primary"><?php echo $text; ?></span>

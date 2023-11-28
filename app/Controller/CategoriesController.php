@@ -58,7 +58,7 @@ class CategoriesController extends AppController {
 			}
 		}
 		$parents = $this->Category->ParentCategory->find('list');
-		$periods = $this->Category->Period->find('list', array('fields' => array('id', 'name')));
+		$periods = $this->Category->Period->find('list', array('fields' => array('id', 'name'), 'conditions' => array('active' => 1)));
 		$this->set(compact('parents', 'periods'));
 	}
 
