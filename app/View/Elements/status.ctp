@@ -1,33 +1,20 @@
-<?php //debug($answers);
+<?php 
+    //debug(count($answers));
+    //debug($answerBlank);
+
     if($approval == 1):
-        $style = 'label label-warning'; 
-        $text = __('in Review');
+        $text = __('en Revisión');
     else:
         if(count($answers) == 0):
-            $style = 'label label-warning'; 
-            $text = __('Blank');
+            $text = __('Blanco');
         elseif(count($answers) > 0):
             if(!empty($answerBlank)):
-                $style = 'label label-warning'; 
-                $text = __('Partial Draft');
+                $text = __('Borrador Parcial');
             else:
-                $style = 'label label-warning'; 
-                $text = __('Entire Draft');
+                $text = __('Borrador Entero');
             endif;
         endif;
     endif;
-
-   /* $style = 'label label-warning'; 
-    $text = __('Draft');
-
-    $style = 'label label-danger'; 
-    $text = __('Feedback');
-
-    $style = 'label label-primary'; 
-    $text = __('Aprobado');
-
-    $style = 'label label-success'; 
-    $text = __('Enviado');*/
 ?>
 
 <span class="badge badge-primary"><?php echo $text; ?></span>

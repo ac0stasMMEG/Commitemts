@@ -63,7 +63,7 @@ class ApprovalsController extends AppController {
 
 			$this->Approval->create();
 			if ($this->Approval->save($this->request->data)) {
-				$this->send_email('acortes@mmeg.cl', $level,1);
+				//$this->send_email('acortes@mmeg.cl', $level,1);
 				$this->Flash->success(__('The approval has been saved.'));
 			}else{
 				$this->Flash->error(__('The approval could not be saved. Please, try again.'));

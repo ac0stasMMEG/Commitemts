@@ -1,53 +1,24 @@
-<div class="answers view">
-<h2><?php echo __('Answer'); ?></h2>
-	<dl>
-		<dt><?php echo __('Id'); ?></dt>
-		<dd>
-			<?php echo h($answer['Answer']['id']); ?>
-			&nbsp;
-		</dd>
-		<dt><?php echo __('Question'); ?></dt>
-		<dd>
-			<?php echo $this->Html->link($answer['Question']['name'], array('controller' => 'questions', 'action' => 'view', $answer['Question']['id'])); ?>
-			&nbsp;
-		</dd>
-		<dt><?php echo __('Commitment'); ?></dt>
-		<dd>
-			<?php echo $this->Html->link($answer['Commitment']['name'], array('controller' => 'commitments', 'action' => 'view', $answer['Commitment']['id'])); ?>
-			&nbsp;
-		</dd>
-		<dt><?php echo __('Period'); ?></dt>
-		<dd>
-			<?php echo h($answer['Answer']['period']); ?>
-			&nbsp;
-		</dd>
-		<dt><?php echo __('Name'); ?></dt>
-		<dd>
-			<?php echo h($answer['Answer']['name']); ?>
-			&nbsp;
-		</dd>
-		<dt><?php echo __('Created'); ?></dt>
-		<dd>
-			<?php echo h($answer['Answer']['created']); ?>
-			&nbsp;
-		</dd>
-		<dt><?php echo __('Modified'); ?></dt>
-		<dd>
-			<?php echo h($answer['Answer']['modified']); ?>
-			&nbsp;
-		</dd>
-	</dl>
-</div>
-<div class="actions">
-	<h3><?php echo __('Actions'); ?></h3>
-	<ul>
-		<li><?php echo $this->Html->link(__('Edit Answer'), array('action' => 'edit', $answer['Answer']['id'])); ?> </li>
-		<li><?php echo $this->Form->postLink(__('Delete Answer'), array('action' => 'delete', $answer['Answer']['id']), array('confirm' => __('Are you sure you want to delete # %s?', $answer['Answer']['id']))); ?> </li>
-		<li><?php echo $this->Html->link(__('List Answers'), array('action' => 'index')); ?> </li>
-		<li><?php echo $this->Html->link(__('New Answer'), array('action' => 'add')); ?> </li>
-		<li><?php echo $this->Html->link(__('List Questions'), array('controller' => 'questions', 'action' => 'index')); ?> </li>
-		<li><?php echo $this->Html->link(__('New Question'), array('controller' => 'questions', 'action' => 'add')); ?> </li>
-		<li><?php echo $this->Html->link(__('List Commitments'), array('controller' => 'commitments', 'action' => 'index')); ?> </li>
-		<li><?php echo $this->Html->link(__('New Commitment'), array('controller' => 'commitments', 'action' => 'add')); ?> </li>
-	</ul>
+<div class="answers">
+	<?php $type = ($commitment['Category']['all']) ? $commitment['Category']['name'] : __('Sectoriales('.$commitment['Category']['name'].')')?>
+	<legend><?php echo __('Compromiso Ministerial de Género ').$type; ?>.</legend><br>
+	<label><?php echo __('Compromiso:'); ?></label><br>
+	<?php echo $commitment['Commitment']['name']; ?><br><br>
+	<?php foreach($results as $period => $questions) : ?>
+		<?php $id = 'collapseCard'.$period; ?>
+		<a href="<?php echo '#'.$id; ?>" class="d-block card-header py-3 collapsed" data-toggle="collapse" role="button" aria-expanded="false" aria-controls="collapseCardExample">
+		<h4 class="m-0 font-weight-bold text-primary"><?php echo __('Periodo ').$period; ?></h4></a>
+		<div class="collapse " id="<?php echo $id; ?>">
+			<?php foreach ($questions as $question) : ?>
+				<table class="table table-bordered" cellspacing="0">
+					<tr>
+						<td style="width:30%"><b><label><?php echo h($question['Question']['name']); ?></label></b></td>
+						<td>
+							<?php echo $question['Answer']['name']; ?>
+						</td>
+					</tr>
+				</table>
+			<?php endforeach; ?>
+		</div>
+	<?php endforeach; ?><br>
+	<?php echo $this->Html->link(__('Volver'), array('controller' => 'commitments', 'action' => 'index_sectoral'), array('class' => 'btn btn-warning')); ?>
 </div>

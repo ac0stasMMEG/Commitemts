@@ -195,12 +195,13 @@ class CommitmentsController extends AppController {
 
 		$this->loadModel('Approval');
 
+		$category = $this->Commitment->find('first', array('conditions' => array('Commitment.id' => $id))); //debug($category);
 		$ministryId = $this->Session->read('Auth.User.Person.ministry_id');
 		$answers = $this->Commitment->Answer->find('all', array('conditions' => array('Answer.commitment_id' => $id, 'Answer.ministry_id' => $ministryId))); //debug(count($answers));
 
 		$approval = $this->Approval->field('status', array('approval_type_id' => '66ee3361-1ec0-4532-94a0-5834e043f920', 'ministry_id' => $ministryId));
 
-		$this->set(compact('answers', 'id', 'type', 'approval'));
+		$this->set(compact('answers', 'id', 'type', 'approval', 'category'));
 		
 		$this->render('/Elements/buttons', 'ajax');
 

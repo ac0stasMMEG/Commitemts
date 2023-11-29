@@ -32,12 +32,14 @@ class AnswersController extends AppController {
  * @param string $id
  * @return void
  */
-	public function view($id = null) {
-		if (!$this->Answer->exists($id)) {
-			throw new NotFoundException(__('Invalid answer'));
-		}
-		$options = array('conditions' => array('Answer.' . $this->Answer->primaryKey => $id));
-		$this->set('answer', $this->Answer->find('first', $options));
+	public function view($commitmentId = null) {
+
+		$ministryId = $this->Session->read('Auth.User.Person.ministry_id');
+		$questions = $this->Answer->find('all', array('conditions' => array('commitment_id' => $commitmentId, 'Answer.ministry_id' => $ministryId), 'order' => array('Answer.period' => 'ASC', 'Question.order' => 'ASC')));
+		$results = Hash::combine($questions , '{n}.Question.order', '{n}', '{n}.Answer.period');
+		$commitment = $this->Answer->Commitment->find('first', array('conditions' => array('Commitment.id' => $commitmentId))); //debug($commitment); exit;
+
+		$this->set(compact('results', 'commitment'));
 	}
 
 /**
@@ -68,6 +70,9 @@ class AnswersController extends AppController {
  */
 	public function add_sectoral($commitmentId = null) {
 		if ($this->request->is('post')) { //debug($this->request->data); exit;
+			
+			$this->Answer->Commitment->save($this->request->data['Commitment']);
+
 			if ($this->Answer->saveAll($this->request->data['Answer'])) {
 				$this->Flash->success(__('The answer has been saved.'));
 				return $this->redirect(array('controller' => 'commitments', 'action' => 'index_sectoral'));
@@ -162,10 +167,14 @@ class AnswersController extends AppController {
  * @param string $id
  * @return void
  */
-	public function delete_commitment($id = null) {
+	public function delete_commitment($id = null, $type = null) {
 
 		$ministryId = $this->Session->read('Auth.User.Person.ministry_id');
 		$delete = $this->Answer->deleteAll(array('Answer.commitment_id' => $id, 'Answer.ministry_id' => $ministryId));
+
+		if($type == 0):
+			$this->Answer->Commitment->delete($id);
+		endif;
 
 		if ($delete) {
 			$this->Flash->success(__('The answer has been deleted.'));

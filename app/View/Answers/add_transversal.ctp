@@ -1,6 +1,7 @@
 <div class="answers">
 	<?php echo $this->Form->create('Answer'); ?>
-	<legend><?php echo __('Ministerial Transversal Gender Commitments '); ?></legend>
+	<legend><?php echo __('Compromiso Ministerial de Género Transversales.'); ?></legend><br>
+	<label><?php echo __('Compromiso:'); ?></label><br>
 	<?php echo $commitment['Commitment']['name']; ?><br><br>
 	<?php $count = 0; ?>
 	<?php for ($year = $periodStart; $year <= $periodEnd; $year++) : ?>
@@ -48,4 +49,5 @@
 		</div>
 	<?php endfor; ?>
 	<?php echo $this->Form->end(__('Guardar')); ?>
+	<?php echo $this->Html->link(__('Volver'), array('controller' => 'commitments', 'action' => 'index_sectoral'), array('class' => 'btn btn-warning')); ?>
 </div>
