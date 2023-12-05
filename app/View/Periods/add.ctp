@@ -21,3 +21,8 @@
 		<?php echo $this->Form->end(__('Submit'), array('class' => 'btn')); ?>
 	</div>
 </div>
+<script>
+$(document).ready(function() {
+		$('.submit input').addClass('btn btn-primary');
+    });
+</script>

@@ -3,10 +3,10 @@
 	<fieldset>
 		<legend><?php echo __('Add User'); ?></legend>
 	<?php
-		echo $this->Form->input('person_id');
-		echo $this->Form->input('group_id');
-		echo $this->Form->input('username');
-		echo $this->Form->input('password');
+		echo $this->Form->input('person_id', array('class' => 'form-control'));
+		echo $this->Form->input('group_id', array('class' => 'form-control'));
+		echo $this->Form->input('username', array('class' => 'form-control'));
+		echo $this->Form->input('password', array('class' => 'form-control'));
 	?>
 	</fieldset>
 <?php echo $this->Form->end(__('Submit')); ?>
@@ -22,3 +22,8 @@
 		<li><?php echo $this->Html->link(__('New Group'), array('controller' => 'groups', 'action' => 'add')); ?> </li>
 	</ul>
 </div>
+<script>
+$(document).ready(function() {
+		$('.submit input').addClass('btn btn-primary');
+    });
+</script>

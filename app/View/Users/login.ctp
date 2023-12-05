@@ -5,6 +5,8 @@
 			'action' => 'login'
 		)
 	));
+	$this->layout = false;
+	echo $this->Html->css('sb-admin-2.min');
 
 ?>
 <div class="container">
@@ -44,8 +46,15 @@
 </div>
 
 </div>
+<?php echo $this->Html->script('jquery.min.js');
+				echo $this->Html->script('jquery.js');
+				echo $this->Html->script('bootstrap.bundle.min.js'); ?>
 <script>
-    jQuery('.creload').on('click', function() {
+	$(document).ready(function() {
+		$('.submit input').addClass('btn btn-primary');
+		jQuery('.creload').on('click', function() {
         location.reload();
     });
+    });
+    
 </script>

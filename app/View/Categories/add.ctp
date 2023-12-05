@@ -24,4 +24,8 @@
 	<?php echo $this->Form->end(__('Submit')); ?>
 	</div>
 </div>
-
+<script>
+$(document).ready(function() {
+		$('.submit input').addClass('btn btn-primary');
+    });
+</script>

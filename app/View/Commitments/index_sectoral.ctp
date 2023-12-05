@@ -1,5 +1,5 @@
 <div class="row">
-	<div class="col-xl-2 col-lg-5">
+<div class="container-fluid">
 		<div class="actions">
 			<h3><?php echo __('Actions'); ?></h3>
 			<?php
@@ -9,7 +9,7 @@
 			?>
 		</div>
 	</div>
-	<div class="col-xl-10 col-lg-7">
+	<div class="container-fluid">
 		<h3><?php echo __('Compromisos: ').$ministryName; ?></h3>
 		<fieldset>
 			<a href="#collapseCardExample1" class="d-block card-header py-3 collapsed" data-toggle="collapse" role="button" aria-expanded="false" aria-controls="collapseCardExample">

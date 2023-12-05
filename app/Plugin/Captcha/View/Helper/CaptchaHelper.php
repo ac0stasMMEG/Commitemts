@@ -63,7 +63,7 @@ class CaptchaHelper extends AppHelper {
 
                 echo '<br><br>';
                 
-                echo $this->Html->link('Recargar', '#', array('class' => 'btn-color-estandar btn-cu creload', 'escape' => false)); 
+                echo $this->Html->link('Recargar captcha', '#', array('class' => 'btn btn-success creload', 'escape' => false)); 
                 
                 //echo $this->Html->link( $this->settings['reload_txt'], '#', array('class' => 'creload', 'escape' => false));
                 
