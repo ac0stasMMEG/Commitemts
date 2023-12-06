@@ -206,16 +206,28 @@ public function captcha()	{
 	public function initDB() {
 		$group = $this->User->Group;
 
-		// Allow admins to everything
+		// Allow admin to everything
 		$group->id = 1;
 		$this->Acl->allow($group, 'controllers');
 
-		// allow qsesora to posts and widgets
+		// allow asesora to posts and widgets
 		$group->id = 2;
 		$this->Acl->allow($group, 'controllers');
 
 		// allow generico to posts and widgets
 		$group->id = 3;
+		$this->Acl->allow($group, 'controllers');
+
+		// allow sectorialista to posts and widgets
+		$group->id = 4;
+		$this->Acl->allow($group, 'controllers');
+
+		// allow Jefatura DPI to posts and widgets
+		$group->id = 5;
+		$this->Acl->allow($group, 'controllers');
+
+		// allow Ministra to posts and widgets
+		$group->id = 6;
 		$this->Acl->allow($group, 'controllers');
 
 		// we add an exit to avoid an ugly "missing views" error message

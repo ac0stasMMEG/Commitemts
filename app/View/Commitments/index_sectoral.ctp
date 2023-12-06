@@ -1,5 +1,5 @@
 <div class="row">
-<div class="container-fluid">
+	<div class="col-xl-2 col-lg-5">
 		<div class="actions">
 			<h3><?php echo __('Actions'); ?></h3>
 			<?php
@@ -9,7 +9,7 @@
 			?>
 		</div>
 	</div>
-	<div class="container-fluid">
+	<div class="col-xl-10 col-lg-7">
 		<h3><?php echo __('Compromisos: ').$ministryName; ?></h3>
 		<fieldset>
 			<a href="#collapseCardExample1" class="d-block card-header py-3 collapsed" data-toggle="collapse" role="button" aria-expanded="false" aria-controls="collapseCardExample">
@@ -63,7 +63,9 @@
 			<div class="collapse " id="collapseCardExample">
 				<div class="card-body">
 					<div style="text-align:right">
-						<a class="btn  btn-aviso btn-warning observation" data-toggle="modal" data-target="#exampleModal"><?php echo __('Agregar Compromiso'); ?></a>
+						<?php if(empty($approval)): ?>
+							<a class="btn  btn-aviso btn-warning observation" data-toggle="modal" data-target="#exampleModal"><?php echo __('Agregar Compromiso'); ?></a>
+						<?php endif; ?>
 					</div><br>
 					<label><?php echo __('(*) Al menos 1 compromiso Sectorial debe ser ingresado por cada subtipo de compromiso.'); ?></label>
 					<table class="table table-bordered " width="100%" cellspacing="0">

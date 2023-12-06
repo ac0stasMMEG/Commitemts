@@ -32,14 +32,50 @@ class AnswersController extends AppController {
  * @param string $id
  * @return void
  */
-	public function view($commitmentId = null) {
+	public function view($commitmentId = null, $ministryId = null) {
 
-		$ministryId = $this->Session->read('Auth.User.Person.ministry_id');
 		$questions = $this->Answer->find('all', array('conditions' => array('commitment_id' => $commitmentId, 'Answer.ministry_id' => $ministryId), 'order' => array('Answer.period' => 'ASC', 'Question.order' => 'ASC')));
 		$results = Hash::combine($questions , '{n}.Question.order', '{n}', '{n}.Answer.period');
 		$commitment = $this->Answer->Commitment->find('first', array('conditions' => array('Commitment.id' => $commitmentId))); //debug($commitment); exit;
 
 		$this->set(compact('results', 'commitment'));
+	}
+
+/**
+ * view_form method
+ *
+ * @return void
+ */
+	public function view_form($type = null, $ministryId = null) {
+
+		if ($this->request->is('post')) { //debug($this->request->data); exit;
+			if ($this->Answer->saveAll($this->request->data['Answer'])) {
+				$this->Flash->success(__('The answer has been saved.'));
+				return $this->redirect(array('controller' => 'commitments', 'action' => 'index_sectorialist', $ministryId));
+			} else {
+				$this->Flash->error(__('The answer could not be saved. Please, try again.'));
+			}
+		}
+
+		if($this->Session->read('Auth.User.Group.id') == 2):
+			if($type == 1):
+				$this->Session->write('Auth.User.Form.transversal', 1);
+			elseif($type == 2):
+				$this->Session->write('Auth.User.Form.sectorial', 1);
+			endif;
+		endif;
+
+		if($type == 1):
+			$questions = $this->Answer->Question->find('all', array('conditions' => array('form_type_id' => '51acadaa-e7fb-412b-9fec-285c7ae45cd8'), 'order' => array('order' => 'ASC'))); //debug($questions); exit;
+			$countRow = $this->Answer->Commitment->find('count', array('conditions' => array('ministry_id' => NULL)));
+			$commitment = $this->Answer->Commitment->Category->find('first', array('conditions' => array('Period.active' => 1, 'Category.all' => 1)));
+		elseif($type == 2):
+			$questions = $this->Answer->Question->find('all', array('conditions' => array('form_type_id' => '1c42bc8d-771e-4850-8381-7bb60183db57'), 'order' => array('order' => 'ASC'))); //debug($questions); exit;
+			$countRow = $this->Answer->Commitment->find('count', array('conditions' => array('Category.all' => 0, 'Commitment.ministry_id' => $ministryId), 'order' => array('order' => 'ASC')));
+			$commitment = $this->Answer->Commitment->Category->find('first', array('conditions' => array('Period.active' => 1, 'Category.all' => 0)));
+		endif;
+
+		$this->set(compact('questions', 'countRow', 'commitment', 'ministryId'));
 	}
 
 /**
@@ -110,6 +146,91 @@ class AnswersController extends AppController {
 		$periodEnd = $this->Answer->Commitment->Category->Period->field('end', array('active' => 1));
 		$commitment = $this->Answer->Commitment->find('first', array('conditions' => array('Commitment.id' => $commitmentId)));
 		$this->set(compact('commitmentId', 'questions', 'periodStart', 'periodEnd', 'commitment', 'ministryId'));
+	}
+
+/**
+ * add_form method
+ *
+ * @return void
+ */
+	public function add_form($type = null, $ministryId = null) {
+
+		if ($this->request->is('post')) { //debug($this->request->data); exit;
+			if ($this->Answer->saveAll($this->request->data['Answer'])) {
+				$this->Flash->success(__('The answer has been saved.'));
+				return $this->redirect(array('controller' => 'commitments', 'action' => 'index_sectorialist', $ministryId));
+			} else {
+				$this->Flash->error(__('The answer could not be saved. Please, try again.'));
+			}
+		}
+
+		if($type == 1):
+			$questions = $this->Answer->Question->find('all', array('conditions' => array('form_type_id' => '51acadaa-e7fb-412b-9fec-285c7ae45cd8'), 'order' => array('order' => 'ASC'))); //debug($questions); exit;
+			$countRow = $this->Answer->Commitment->find('count', array('conditions' => array('ministry_id' => NULL)));
+			$commitment = $this->Answer->Commitment->Category->find('first', array('conditions' => array('Period.active' => 1, 'Category.all' => 1)));
+		elseif($type == 2):
+			$questions = $this->Answer->Question->find('all', array('conditions' => array('form_type_id' => '1c42bc8d-771e-4850-8381-7bb60183db57'), 'order' => array('order' => 'ASC'))); //debug($questions); exit;
+			$countRow = $this->Answer->Commitment->find('count', array('conditions' => array('Category.all' => 0, 'Commitment.ministry_id' => $ministryId), 'order' => array('order' => 'ASC')));
+			$commitment = $this->Answer->Commitment->Category->find('first', array('conditions' => array('Period.active' => 1, 'Category.all' => 0)));
+		endif;
+
+		$this->set(compact('questions', 'countRow', 'commitment', 'ministryId'));
+	}
+
+/**observation method
+ *
+ * @return void
+ */
+	public function add_observation($type = null, $ministryId = null, $commitmentId = null) {
+
+		$this->loadModel('User');
+
+		$groupId = $this->Session->read('Auth.User.Group.id');
+		$name = $this->Session->read('Auth.User.Person.name').' '.$this->Session->read('Auth.User.Person.lastname');
+
+		if ($this->request->is('post')) { //debug($this->request->data); exit;
+			if ($this->Answer->saveAll($this->request->data['Answer'])) {
+				$this->Flash->success(__('The answer has been saved.'));
+
+				if($groupId == 5):
+					return $this->redirect(array('controller' => 'commitments', 'action' => 'index_dpi', $ministryId));
+				elseif($groupId == 6):
+					return $this->redirect(array('controller' => 'commitments', 'action' => 'index_minister', $ministryId));
+				elseif($groupId == 4):
+					return $this->redirect(array('controller' => 'commitments', 'action' => 'index_sectorialist', $ministryId));
+				endif;
+			} else {
+				$this->Flash->error(__('The answer could not be saved. Please, try again.'));
+			}
+		}
+
+		$commitment = $this->Answer->Commitment->find('first', array('conditions' => array('Commitment.id' => $commitmentId)));
+		
+		if($type == 1):
+			$questions = $this->Answer->Question->find('all', array('conditions' => array('Question.id' => '564ce829-8232-455b-987b-94a7d84120f1'), 'order' => array('order' => 'ASC'))); //debug($questions); exit;
+		elseif($type == 2):
+			$questions = $this->Answer->Question->find('all', array('conditions' => array('Question.id' => '7d4cd2c1-42b8-472c-aabb-a6bbc3400c8f'), 'order' => array('order' => 'ASC'))); //debug($questions); exit;
+		elseif($type == 3):
+			$commitmentTransversal = $this->Answer->Commitment->Category->find('first', array('conditions' => array('Period.active' => 1, 'Category.all' => 1)));
+
+			$obsDPI = $this->Answer->field('name', array('Answer.question_id' => '564ce829-8232-455b-987b-94a7d84120f1', 'Answer.commitment_id' => $commitmentTransversal['Commitment'][0]['id'], 'Answer.ministry_id' => $ministryId));
+			$obsMinister = $this->Answer->field('name', array('Answer.question_id' => '7d4cd2c1-42b8-472c-aabb-a6bbc3400c8f', 'Answer.commitment_id' => $commitmentTransversal['Commitment'][0]['id'], 'Answer.ministry_id' => $ministryId));
+
+			$questions = $this->Answer->Question->find('all', array('conditions' => array('Question.id' => '5435146a-f347-4a47-9f09-4d491910862d'), 'order' => array('order' => 'ASC'))); //debug($questions); exit;
+		elseif($type == 4):
+			
+			$commitmentSectorial = $this->Answer->Commitment->Category->find('first', array('conditions' => array('Period.active' => 1, 'Category.all' => 0)));
+
+			$obsDPI = $this->Answer->field('name', array('Answer.question_id' => '564ce829-8232-455b-987b-94a7d84120f1', 'Answer.commitment_id' => $commitmentSectorial['Commitment'][0]['id'], 'Answer.ministry_id' => $ministryId));
+			$obsMinister = $this->Answer->field('name', array('Answer.question_id' => '7d4cd2c1-42b8-472c-aabb-a6bbc3400c8f', 'Answer.commitment_id' => $commitmentSectorial['Commitment'][0]['id'], 'Answer.ministry_id' => $ministryId));
+
+			$questions = $this->Answer->Question->find('all', array('conditions' => array('Question.id' => '5435146a-f347-4a47-9f09-4d491910862d'), 'order' => array('order' => 'ASC'))); //debug($questions); exit;
+		endif;
+
+		$nameDPI = $this->User->find('first', array('conditions' => array('group_id' => 5)));
+		$nameMinister = $this->User->find('first', array('conditions' => array('group_id' => 6)));
+
+		$this->set(compact('questions', 'countRow', 'commitmentId', 'ministryId', 'commitment', 'groupId', 'obsDPI', 'obsMinister', 'nameDPI', 'nameMinister', 'name'));
 	}
 
 /**
@@ -193,6 +314,7 @@ class AnswersController extends AppController {
  * @return void
  */
 	public function get_value($questionId = null, $commitmentId = null, $period = null, $ministrId = null, $field = null) {
+		$period = ($period = 'NULL') ? NULL : $period;
 		$value = $this->Answer->field($field, array('question_id' => $questionId, 'period' => $period, 'commitment_id' => $commitmentId, 'ministry_id' => $ministrId));
 
 		return $value;

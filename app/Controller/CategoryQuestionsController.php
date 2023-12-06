@@ -69,6 +69,7 @@ class CategoryQuestionsController extends AppController {
 		$categories = Hash::combine($results, '{n}.Category.id', '{n}.Category.name','{n}.ParentCategory.name'); //debug($result); exit;
 		$results = $this->CategoryQuestion->Question->find('all', array('order' => array('order' => 'ASC')));
 		$questions = Hash::combine($results, '{n}.Question.id', '{n}.Question.name','{n}.FormType.name'); //debug($results); exit;
+		
 		$this->set(compact('categories', 'questions'));
 	}
 
@@ -119,5 +120,24 @@ class CategoryQuestionsController extends AppController {
 			$this->Flash->error(__('The category question could not be deleted. Please, try again.'));
 		}
 		return $this->redirect(array('action' => 'index'));
+	}
+
+/**
+ * delete method
+ *
+ * @throws NotFoundException
+ * @param string $id
+ * @return void
+ */
+	public function select($id = null) {
+
+		$name = $this->CategoryQuestion->Category->field('name', array('id' => $id)); //debug($name); exit;
+		$results = $this->CategoryQuestion->Question->find('all', array('conditions' => array('FormType.name LIKE' => '%'.$name.'%'), 'order' => array('order' => 'ASC'))); //debug($results); exit;
+		
+		$questions = Hash::combine($results, '{n}.Question.id', '{n}.Question.name'); //debug($questions); exit;
+
+		$this->set(compact('questions'));
+
+		$this->render('/Elements/select', 'ajax');
 	}
 }

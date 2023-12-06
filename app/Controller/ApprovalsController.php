@@ -48,12 +48,19 @@ class ApprovalsController extends AppController {
  *
  * @return void
  */
-	public function add() {
+	public function add($level = 1, $ministryId = null) {
 		if ($this->request->is('post')){
-
-			$ministryId = $this->Session->read('Auth.User.Person.ministry_id');
+			
 			$personId = $this->Session->read('Auth.User.Person.id');
-			$level = 1;
+
+			if($level == 1):
+				$ministryId = $this->Session->read('Auth.User.Person.ministry_id');
+			endif;
+
+			$this->Approval->updateAll(
+				array('active' => 0),
+				array('Approval.ministry_id' => $ministryId, 'Approval.approval_type_id' => '66ee3361-1ec0-4532-94a0-5834e043f920')
+			);
 
 			$this->request->data['approval_type_id'] = '66ee3361-1ec0-4532-94a0-5834e043f920';
 			$this->request->data['ministry_id'] = $ministryId;
@@ -68,7 +75,12 @@ class ApprovalsController extends AppController {
 			}else{
 				$this->Flash->error(__('The approval could not be saved. Please, try again.'));
 			}
-			return $this->redirect(array('controller' => 'commitments', 'action' => 'index_sectoral'));
+
+			if(($level == 1) OR ($level == 3)):
+				return $this->redirect(array('controller' => 'commitments', 'action' => 'index_sectoral'));
+			elseif(($level == 2) OR ($level == 4) OR ($level == 5)):
+				return $this->redirect(array('controller' => 'commitments', 'action' => 'index_sectorialist', $ministryId));
+			endif;
 		}
 	}
 
@@ -133,6 +145,18 @@ class ApprovalsController extends AppController {
 		if(($status == 1) AND ($level == 1)):
 			$subject = 'Envío de Compromisos ministeriales de Género para revisión';
 			$message = 'Estimada Sectorialista.<br><br>Se hace envío de la formulación de Compromisos Ministeriales de Género del para vuestra revisión y retroalimentación.<br><br>Saludos cordiales<br>Asesora Ministerial';
+		elseif(($status == 1) AND ($level == 2)):
+			$subject = 'Envío de Compromisos ministeriales de Género por retroalimentación';
+			$message = 'Estimada Asesora.<br><br>Se hace envío de la retroalimentación de Compromisos Ministeriales de Género del para vuestra revisión.<br><br>Saludos cordiales<br>Sectorialista';
+		elseif(($status == 1) AND ($level == 3)):
+			$subject = 'Envío de Compromisos ministeriales de Género por retroalimentación';
+			$message = 'Estimada Sectorialista.<br><br>Se hace envío de la retroalimentación de Compromisos Ministeriales de Género del para vuestra revisión.<br><br>Saludos cordiales<br>Asesora Ministerial';
+		elseif(($status == 1) AND ($level == 4)):
+			$subject = 'Envío de Compromisos ministeriales de Género por retroalimentación';
+			$message = 'Estimada Jefa DPI y Ministra.<br><br>Se hace envío de la retroalimentación de Compromisos Ministeriales de Género del para vuestra revisión.<br><br>Saludos cordiales<br>Sectorialista';
+		elseif(($status == 1) AND ($level == 5)):
+			$subject = 'Envío de Compromisos ministeriales de Género por retroalimentación';
+			$message = 'Estimada Asesora Ministerial.<br><br>Se hace envío de la retroalimentación de Compromisos Ministeriales de Género del para vuestra revisión.<br><br>Saludos cordiales<br>Sectorialista';
 		endif;
 
 		$Email = new CakeEmail();

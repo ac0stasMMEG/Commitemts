@@ -3,7 +3,15 @@
     //debug($answerBlank);
 
     if($approval == 1):
-        $text = __('en Revisión');
+        if(($level == 2) AND ($status == 1)):
+            $text = __('Retroalimentado'); 
+        else:
+            if(($level == 3) AND ($status == 1)):
+                $text = __('Borrador Final');
+            else:
+                $text = __('en Revisión');
+            endif;
+        endif;
     else:
         if(count($answers) == 0):
             $text = __('Blanco');

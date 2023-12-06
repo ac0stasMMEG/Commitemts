@@ -23,7 +23,7 @@ class QuestionsController extends AppController {
  * @return void
  */
 	public function index() {
-		$this->Question->recursive = 0;
+		$questions = $this->Question->find('all');
 		$this->set('questions', $this->Paginator->paginate());
 	}
 

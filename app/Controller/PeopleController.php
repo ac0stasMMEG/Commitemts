@@ -82,9 +82,9 @@ class PeopleController extends AppController {
 			$options = array('conditions' => array('Person.' . $this->Person->primaryKey => $id));
 			$this->request->data = $this->Person->find('first', $options);
 		}
-		$parentPeople = $this->Person->ParentPerson->find('list');
+		$parents= $this->Person->ParentPerson->find('list');
 		$ministries = $this->Person->Ministry->find('list');
-		$this->set(compact('parentPeople', 'ministries'));
+		$this->set(compact('parents', 'ministries'));
 	}
 
 /**
