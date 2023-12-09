@@ -5,6 +5,8 @@
     if($approval == 1):
         if(($level == 2) AND ($status == 1)):
             $text = __('Retroalimentado'); 
+        elseif(($level == 5) AND ($status == 1)):
+            $text = __('Oservado');
         else:
             if(($level == 3) AND ($status == 1)):
                 $text = __('Borrador Final');

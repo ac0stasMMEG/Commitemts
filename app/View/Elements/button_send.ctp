@@ -6,6 +6,7 @@
     endif;
 
     if(($level == 2) AND ($status == 1)):
+        echo __('<label>(*) Para poder enviar retroalimentacion a la sectoriales, es necesario que visualice las dos retroalimentacion (Tranversal y Sectorial).</label>');
         echo $this->Html->link(__('Retroalimentar Transversales'), array('controller' => 'answers', 'action' => 'view_form', 1, $ministryId), array('class' => 'btn btn-warning')); 
 
         echo $this->Html->link(__('Retroalimentar Sectoriales'), array('controller' => 'answers', 'action' => 'view_form', 2, $ministryId), array('class' => 'btn btn-warning')); 

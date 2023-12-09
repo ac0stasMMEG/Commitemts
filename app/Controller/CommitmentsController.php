@@ -418,21 +418,23 @@ class CommitmentsController extends AppController {
 	public function get_button_send2($ministryId = null) { //debug($ministryId);
 
 		$this->loadModel('Approval');
+		$this->loadModel('Level');
 
 		$status = $this->Approval->field('status', array('approval_type_id' => '66ee3361-1ec0-4532-94a0-5834e043f920', 'ministry_id' => $ministryId, 'active' => 1));
 		$level = $this->Approval->field('level', array('approval_type_id' => '66ee3361-1ec0-4532-94a0-5834e043f920', 'ministry_id' => $ministryId, 'active' => 1));
 
-		
 		$commitmentTransversal = $this->Commitment->Category->find('first', array('conditions' => array('Period.active' => 1, 'Category.all' => 1)));
 		$commitmentSectorial = $this->Commitment->Category->find('first', array('conditions' => array('Period.active' => 1, 'Category.all' => 0)));
 
-		$sectorialBlank = $this->Commitment->Answer->find('first', array('conditions' => array('Answer.commitment_id' => $commitmentSectorial['Commitment'][0]['id'], 'Answer.ministry_id' => $ministryId, 'Answer.name' => ''))); //debug($answerBlank);
-		$transversalBlank = $this->Commitment->Answer->find('first', array('conditions' => array('Answer.commitment_id' => $commitmentTransversal['Commitment'][0]['id'], 'Answer.ministry_id' => $ministryId, 'Answer.name' => ''))); //debug($answerBlank);
+		$sectorialBlank = $this->Commitment->Answer->find('first', array('conditions' => array('Answer.commitment_id' => $commitmentSectorial['Commitment'][0]['id'], 'Answer.ministry_id' => $ministryId, 'Answer.name' => ''))); //debug($sectorialBlank);
+		$transversalBlank = $this->Commitment->Answer->find('first', array('conditions' => array('Answer.commitment_id' => $commitmentTransversal['Commitment'][0]['id'], 'Answer.ministry_id' => $ministryId, 'Answer.name' => ''))); //debug($transversalBlank); exit;
 
-		$obsTranversalBlank = $this->Commitment->Answer->find('first', array('conditions' => array('Answer.commitment_id' => $commitmentTransversal['Commitment'][0]['id'], 'Answer.ministry_id' => $ministryId, 'Answer.name' => '', 'Answer.question_id' => '5435146a-f347-4a47-9f09-4d491910862d'))); //debug($obsTranversalBlank); exit;
-		$obsSectorialBlank = $this->Commitment->Answer->find('first', array('conditions' => array('Answer.commitment_id' => $commitmentSectorial['Commitment'][0]['id'], 'Answer.ministry_id' => $ministryId, 'Answer.name' => '', 'Answer.question_id' => '8f47a88c-a9f0-44b7-920e-c13b1d4f6192'))); //debug($answerBlank);
+		$obsTranversalBlank = $this->Commitment->Answer->find('first', array('conditions' => array('Answer.commitment_id' => $commitmentTransversal['Commitment'][0]['id'], 'Answer.ministry_id' => $ministryId, 'Answer.name' => '', 'Answer.question_id' => '5435146a-f347-4a47-9f09-4d491910862d'))); //debug($obsTranversalBlank); //exit;
+		$obsSectorialBlank = $this->Commitment->Answer->find('first', array('conditions' => array('Answer.commitment_id' => $commitmentSectorial['Commitment'][0]['id'], 'Answer.ministry_id' => $ministryId, 'Answer.name' => '', 'Answer.question_id' => '5435146a-f347-4a47-9f09-4d491910862d'))); //debug($obsSectorialBlank); exit;
 
-		$this->set(compact('status', 'level', 'ministryId', 'sectorialBlank', 'transversalBlank', 'commitmentTransversal', 'commitmentSectorial', 'obsTranversalBlank', 'obsSectorialBlank'));
+		$datesAuthorities = $this->Level->find('first', array('conditions' => array('Level.id' => '46e3e3bf-4916-4488-90f4-06c4aec48f65'))); //debug($datesAuthorities ); exit;
+
+		$this->set(compact('status', 'level', 'ministryId', 'sectorialBlank', 'transversalBlank', 'commitmentTransversal', 'commitmentSectorial', 'obsTranversalBlank', 'obsSectorialBlank', 'datesAuthorities'));
 		
 		$this->render('/Elements/button_send2', 'ajax');
 
@@ -488,6 +490,7 @@ class CommitmentsController extends AppController {
 	public function get_button_send3($ministryId = null) { //debug($ministryId);
 
 		$this->loadModel('Approval');
+		$this->loadModel('Level');
 
 		$status = $this->Approval->field('status', array('approval_type_id' => '66ee3361-1ec0-4532-94a0-5834e043f920', 'ministry_id' => $ministryId, 'active' => 1));
 		$level = $this->Approval->field('level', array('approval_type_id' => '66ee3361-1ec0-4532-94a0-5834e043f920', 'ministry_id' => $ministryId, 'active' => 1));
@@ -496,7 +499,9 @@ class CommitmentsController extends AppController {
 		$commitmentTransversal = $this->Commitment->Category->find('first', array('conditions' => array('Period.active' => 1, 'Category.all' => 1)));
 		$commitmentSectorial = $this->Commitment->Category->find('first', array('conditions' => array('Period.active' => 1, 'Category.all' => 0)));
 
-		$this->set(compact('status', 'level', 'ministryId', 'commitmentSectorial', 'commitmentTransversal', 'groupId'));
+		$datesAuthorities = $this->Level->find('first', array('conditions' => array('Level.id' => '46e3e3bf-4916-4488-90f4-06c4aec48f65'))); //debug($datesAuthorities ); exit;
+
+		$this->set(compact('status', 'level', 'ministryId', 'commitmentSectorial', 'commitmentTransversal', 'groupId', 'datesAuthorities'));
 		
 		$this->render('/Elements/button_send3', 'ajax');
 

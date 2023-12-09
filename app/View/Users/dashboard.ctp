@@ -67,6 +67,18 @@
                 </div>
             </div>
         </div>
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card position-relative">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Etapas</h6>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <?php echo $this->Html->link(__('Etapas/Sub-Etapas'), array('controller' => 'levels', 'action' => 'index'), array('class' => 'btn btn-success')); ?>
+                    </div>
+                </div>
+            </div>
+        </div>
     <?php elseif ($groupId == '2') : ?>
         <div class=" container-fluid">
             <div class="card position-relative">

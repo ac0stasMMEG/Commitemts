@@ -126,7 +126,7 @@
       'height' => 40,
       'length' => 4,
       'theme'=>'default',
-      'fontAdjustment'=>0.80,
+      'fontAdjustment'=>0.65,
       'type'=>'image',
       'model' => 'Signup',
       'field' => 'captcha',
