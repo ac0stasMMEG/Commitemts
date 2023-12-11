@@ -314,7 +314,7 @@ class AnswersController extends AppController {
  * @return void
  */
 	public function get_value($questionId = null, $commitmentId = null, $period = null, $ministrId = null, $field = null) {
-		$period = ($period = 'NULL') ? NULL : $period;
+		$period = ($period == 'NULL') ? NULL :
 		$value = $this->Answer->field($field, array('question_id' => $questionId, 'period' => $period, 'commitment_id' => $commitmentId, 'ministry_id' => $ministrId));
 
 		return $value;
