@@ -427,14 +427,18 @@ class CommitmentsController extends AppController {
 		$commitmentSectorial = $this->Commitment->Category->find('first', array('conditions' => array('Period.active' => 1, 'Category.all' => 0)));
 
 		$sectorialBlank = $this->Commitment->Answer->find('first', array('conditions' => array('Answer.commitment_id' => $commitmentSectorial['Commitment'][0]['id'], 'Answer.ministry_id' => $ministryId, 'Answer.name' => ''))); //debug($sectorialBlank);
-		$transversalBlank = $this->Commitment->Answer->find('first', array('conditions' => array('Answer.commitment_id' => $commitmentTransversal['Commitment'][0]['id'], 'Answer.ministry_id' => $ministryId, 'Answer.name' => ''))); //debug($transversalBlank); exit;
+		$transversalBlank = $this->Commitment->Answer->find('first', array('conditions' => array('Answer.commitment_id' => $commitmentTransversal['Commitment'][0]['id'], 'Answer.ministry_id' => $ministryId, 'Answer.name' => ''))); //debug($transversalBlank); //exit;
+		$countSectorialBlank = $this->Commitment->Answer->find('count', array('conditions' => array('Answer.commitment_id' => $commitmentSectorial['Commitment'][0]['id'], 'Answer.ministry_id' => $ministryId, 'period' => NULL))); //debug($countBlank); exit;
+		$countTransversalBlank = $this->Commitment->Answer->find('count', array('conditions' => array('Answer.commitment_id' => $commitmentTransversal['Commitment'][0]['id'], 'Answer.ministry_id' => $ministryId, 'period' => NULL))); //debug($countBlank); exit;
 
 		$obsTranversalBlank = $this->Commitment->Answer->find('first', array('conditions' => array('Answer.commitment_id' => $commitmentTransversal['Commitment'][0]['id'], 'Answer.ministry_id' => $ministryId, 'Answer.name' => '', 'Answer.question_id' => '5435146a-f347-4a47-9f09-4d491910862d'))); //debug($obsTranversalBlank); //exit;
 		$obsSectorialBlank = $this->Commitment->Answer->find('first', array('conditions' => array('Answer.commitment_id' => $commitmentSectorial['Commitment'][0]['id'], 'Answer.ministry_id' => $ministryId, 'Answer.name' => '', 'Answer.question_id' => '5435146a-f347-4a47-9f09-4d491910862d'))); //debug($obsSectorialBlank); exit;
+		$countObsTranversalBlank = $this->Commitment->Answer->find('count', array('conditions' => array('Answer.commitment_id' => $commitmentTransversal['Commitment'][0]['id'], 'Answer.ministry_id' => $ministryId, 'period' => NULL, 'Answer.question_id' => '5435146a-f347-4a47-9f09-4d491910862d'))); //debug($obsTranversalBlank); //exit;
+		$countObsSectorialBlank = $this->Commitment->Answer->find('count', array('conditions' => array('Answer.commitment_id' => $commitmentSectorial['Commitment'][0]['id'], 'Answer.ministry_id' => $ministryId, 'period' => NULL, 'Answer.question_id' => '5435146a-f347-4a47-9f09-4d491910862d'))); //debug($obsSectorialBlank); exit;
 
 		$datesAuthorities = $this->Level->find('first', array('conditions' => array('Level.id' => '46e3e3bf-4916-4488-90f4-06c4aec48f65'))); //debug($datesAuthorities ); exit;
 
-		$this->set(compact('status', 'level', 'ministryId', 'sectorialBlank', 'transversalBlank', 'commitmentTransversal', 'commitmentSectorial', 'obsTranversalBlank', 'obsSectorialBlank', 'datesAuthorities'));
+		$this->set(compact('status', 'level', 'ministryId', 'sectorialBlank', 'transversalBlank', 'countSectorialBlank', 'countTransversalBlank', 'commitmentTransversal', 'commitmentSectorial', 'obsTranversalBlank', 'obsSectorialBlank', 'countObsTranversalBlank', 'countObsSectorialBlank', 'datesAuthorities'));
 		
 		$this->render('/Elements/button_send2', 'ajax');
 
