@@ -21,7 +21,7 @@
             if(!empty($answerBlank)):
                 $text = __('Borrador Parcial');
             else:
-                $text = __('Borrador Entero');
+                $text = __('Borrador');
             endif;
         endif;
     endif;
