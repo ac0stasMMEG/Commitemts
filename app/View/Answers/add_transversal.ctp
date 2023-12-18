@@ -36,7 +36,7 @@
 
 									echo $this->Form->input($count . '.name', array('label' => false, 'options' => $options, 'empty' => __('Seleccione una opción ...'), 'default' => $value, 'class' => 'form-control'));
 								else :
-									echo $this->Form->input($count . '.name', array('label' => false, 'type' => $question['Question']['QuestionType']['name'], 'value' => $value, 'class' => 'form-control'));
+									echo $this->Form->input($count . '.name', array('label' => false, 'type' => $question['Question']['QuestionType']['name'], 'value' => $value,'maxlength'=>$question['QuestionType']['limit'] , 'class' => 'form-control'));
 								endif;
 							endif;
 

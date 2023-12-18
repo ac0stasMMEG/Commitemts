@@ -120,22 +120,25 @@
 	});
 	
 	$(".contenido").each(function() {
-		texto = $(this).html();
-		this.setAttribute("data-texto", texto);
-		if ($(this).html().length > 75) {
-			$(this)
-				.html(texto.substr(0, 75) + "...")
-				.append($("<label class = 'mas text-danger'>Ver más</label>"));
-		}
-	});
-	$(".mas").on("click", function() {
-		padre = $(this).parent();
-		texto = padre.data("texto");
-		$(padre)
-			.html(texto)
-			.css({
-				width: "100%",
-				height: "5rem"
-			});
-	});
+    var texto = $(this).html();
+    $(this).data("texto", texto);
+    if (texto.length > 75) {
+        $(this).html(texto.substr(0, 75) + "...")
+            .append($("<label class='mas text-danger'>Ver más</label>"));
+    }
+});
+
+$(document).on("click", ".mas", function() {
+    var padre = $(this).parent();
+    var texto = padre.data("texto");
+        $(padre).html(texto)
+            .append($("<label class='menos text-danger'>Ver menos</label>"));
+});
+
+$(document).on("click", ".menos", function() {
+    var padre = $(this).parent();
+    var texto = padre.data("texto");
+    $(padre).html(texto.substr(0, 75) + "...")
+        .append($("<label class='mas text-danger'>Ver más</label>"));
+});
 </script>

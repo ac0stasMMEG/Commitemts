@@ -52,7 +52,7 @@ $cakeVersion = __d('cake_dev', 'CakePHP %s', Configure::version())
 <body>
 <div id="container">
 	<div id="wrapper">
-					<ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion " id="accordionSidebar">
+					<ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion toggled" id="accordionSidebar">
 				<a class="sidebar-brand d-flex align-items-center justify-content-center">
 					<div class="sidebar-brand-icon rotate-n-15">
 						
@@ -62,12 +62,12 @@ $cakeVersion = __d('cake_dev', 'CakePHP %s', Configure::version())
 				</a>
 				<hr class="sidebar-divider my-0">
 				<li class="nav-item">
-					<a class="nav-link text-center d-flex justify-content-center fa-sharp fa-solid fa-earth-americas fa-lg" href="<?php echo $this->Html->url(['controller' => 'users', 'action' => 'home']) ?>">
+					<a class="nav-link text-center d-flex justify-content-center fa-sharp fa-solid fa-earth-americas fa-lg"data-toggle="tooltip" data-placement="top" title="Landing page" href="<?php echo $this->Html->url(['controller' => 'users', 'action' => 'home']) ?>">
 					</a>
 				</li>
 				<hr class="sidebar-divider d-none d-md-block">
 				<li class="nav-item">
-					<a class="nav-link text-center d-flex justify-content-center  fa-solid fa-right-from-bracket fa-lg" href="<?php echo $this->Html->url(['controller' => 'users', 'action' => 'logout']) ?>">
+					<a class="nav-link text-center d-flex justify-content-center  fa-solid fa-right-from-bracket fa-lg" data-toggle="tooltip" data-placement="top" title="Cerrar sesion" href="<?php echo $this->Html->url(['controller' => 'users', 'action' => 'logout']) ?>">
 					</a>
 				</li>
 				<hr class="sidebar-divider d-none d-md-block">

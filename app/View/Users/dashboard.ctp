@@ -93,47 +93,41 @@
             </div>
         </div>
     <?php elseif ($groupId == '4') : ?>
-        <div class="col-xl-3 col-md-6 mb-4">
-            <div class="card border-left-primary shadow h-100 py-2">
+        <div class=" container-fluid">
+            <div class="card position-relative">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Formulación</h6>
+                </div>
                 <div class="card-body">
-                    <div class="row no-gutters align-items-center">
-                        <div class="col mr-2">
-                            <?php echo $this->Html->link(__('Retroalimentación'), array('controller' => 'commitments', 'action' => 'index_sectorialist')); ?>
-                        </div>
-                        <div class="col-auto">
-                            <i class="fas fa-calendar fa-2x text-gray-300"></i>
-                        </div>
-                    </div>
+                    <div class="mb-3">
+                            <?php echo $this->Html->link(__('Retroalimentación'), array('controller' => 'commitments', 'action' => 'index_sectorialist'), array('class' => 'btn btn-success')); ?>
+                            </div>
                 </div>
             </div>
         </div>
     <?php elseif ($groupId == '5') : ?>
-        <div class="col-xl-3 col-md-6 mb-4">
-            <div class="card border-left-primary shadow h-100 py-2">
+        <div class=" container-fluid">
+            <div class="card position-relative">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Formulación</h6>
+                </div>
                 <div class="card-body">
-                    <div class="row no-gutters align-items-center">
-                        <div class="col mr-2">
+                    <div class="mb-3">
                             <?php echo $this->Html->link(__('Retroalimentación'), array('controller' => 'commitments', 'action' => 'index_dpi')); ?>
-                        </div>
-                        <div class="col-auto">
-                            <i class="fas fa-calendar fa-2x text-gray-300"></i>
-                        </div>
-                    </div>
+                            </div>
                 </div>
             </div>
         </div>
     <?php elseif ($groupId == '6') : ?>
-        <div class="col-xl-3 col-md-6 mb-4">
-            <div class="card border-left-primary shadow h-100 py-2">
+        <div class=" container-fluid">
+            <div class="card position-relative">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Formulación</h6>
+                </div>
                 <div class="card-body">
-                    <div class="row no-gutters align-items-center">
-                        <div class="col mr-2">
+                    <div class="mb-3">
                             <?php echo $this->Html->link(__('Retroalimentación'), array('controller' => 'commitments', 'action' => 'index_minister')); ?>
-                        </div>
-                        <div class="col-auto">
-                            <i class="fas fa-calendar fa-2x text-gray-300"></i>
-                        </div>
-                    </div>
+                            </div>
                 </div>
             </div>
         </div>

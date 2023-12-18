@@ -1,6 +1,8 @@
-<h3><?php echo $questions[0]['FormType']['name']; ?></h3><br>
+<h3>Retroalimentacion <?php echo $questions[0]['FormType']['name']; ?></h3><br>
 <?php echo $this->Form->create('Answer'); ?>
 <table class="table table-bordered" width="100%" cellspacing="0">
+<tr>
+<td colspan="3">Ministerio</td><td colspan="3"></td></tr>
 	<?php foreach($questions as $count => $question): ?>
 		<?php 
 			$commitmentId = $commitment['Commitment'][0]['id'];
@@ -57,9 +59,9 @@
 						if($question['QuestionType']['name'] == 'option'):
 							echo $this->Form->input($count.'.name', array('label' => false, 'options' => array(__('Si') => __('Si'), __('No') => __('No')), 'empty' => __('Seleccione una opción ...'), 'class' => 'form-control', 'default' => $value));
 						elseif($question['QuestionType']['name'] == 'int'):
-							echo $this->Form->input($count.'.name', array('label' => false, 'value' => $countRow, 'class' => 'form-control'));
+							echo $this->Form->input($count.'.name', array('label' => false, 'value' => $countRow, 'class' => 'form-control', 'disabled'));
 						else:
-							echo $this->Form->input($count.'.name', array('label' => false, 'type' => $question['QuestionType']['name'], 'limit' => $question['QuestionType']['limit'], 'class' => 'form-control', 'value' => $value));
+							echo $this->Form->input($count.'.name', array('label' => false, 'type' => $question['QuestionType']['name'],'maxlength'=>$question['QuestionType']['limit'] ,'limit' => $question['QuestionType']['limit'], 'class' => 'form-control', 'value' => $value));
 						endif;
 					?>
 				</td>
