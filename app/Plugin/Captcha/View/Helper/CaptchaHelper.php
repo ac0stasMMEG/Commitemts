@@ -59,11 +59,11 @@ class CaptchaHelper extends AppHelper {
         
                 echo $this->Form->input( $this->settings['model'].'.'. $this->settings['field'], array('autocomplete'=>'off','class'=>'form-control', 'placeholder' => __('código '), 'label' => false, 'required' => true, 'style' => 'width:100px;position:absolute'));
     
-                echo $this->Html->image($this->Html->url(array('controller'=>$controller, 'action'=>$action, '?'=> $qstring), true), array('vspace'=>2, 'style' => 'padding-left:140px;height:32px;'));
+                echo $this->Html->image($this->Html->url(array('controller'=>$controller, 'action'=>$action, '?'=> $qstring), true), array('vspace'=>2, 'style' => 'padding-left:115px;height:32px;'));
 
                 echo '<br><br>';
                 
-                echo $this->Html->link('Recargar captcha', '#', array('class' => 'btn btn-success creload', 'escape' => false)); 
+                //echo $this->Html->link('Recargar captcha', '#', array('class' => 'btn btn-success creload', 'escape' => false)); 
                 
                 //echo $this->Html->link( $this->settings['reload_txt'], '#', array('class' => 'creload', 'escape' => false));
                 

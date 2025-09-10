@@ -1,15 +1,15 @@
 <div class="users form">
-<?php echo $this->Form->create('User'); ?>
+	<?php echo $this->Form->create('User'); ?>
 	<fieldset>
 		<legend><?php echo __('Add User'); ?></legend>
-	<?php
+		<?php
 		echo $this->Form->input('person_id', array('class' => 'form-control'));
 		echo $this->Form->input('group_id', array('class' => 'form-control'));
-		echo $this->Form->input('username', array('class' => 'form-control'));
+		echo $this->Form->input('username', array('class' => 'form-control username'));
 		echo $this->Form->input('password', array('class' => 'form-control'));
-	?>
+		?>
 	</fieldset>
-<?php echo $this->Form->end(__('Submit')); ?>
+	<?php echo $this->Form->end(__('Submit')); ?>
 </div>
 <div class="actions">
 	<h3><?php echo __('Actions'); ?></h3>
@@ -23,7 +23,13 @@
 	</ul>
 </div>
 <script>
-$(document).ready(function() {
+	$(document).ready(function() {
+
 		$('.submit input').addClass('btn btn-primary');
-    });
+
+		$(".username").keyup(function() {
+			let string = $(".username").val();
+			$(".username").val(string.replace(/ /g, ""))
+		})
+	});
 </script>

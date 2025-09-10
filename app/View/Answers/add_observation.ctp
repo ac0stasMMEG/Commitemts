@@ -1,7 +1,13 @@
 <h3>
-	<?php 
+	<?php //Observaciones ministra Ministerio de la Mujer
+	if($groupId == 4):
 		echo __('Compromisos ');
-		echo ($commitment['Category']['parent_id']) ? __('Sectoriales') : $commitment['Category']['name'] ; 
+		($commitment['Category']['parent_id']) ? __('Sectoriales') : $commitment['Category']['name'] ; 
+	elseif($groupId == 5):
+		echo __('Observaciones Jefatura DPI Ministerio de la Mujer ');
+		elseif($groupId == 6):
+			echo __('Observaciones ministra Ministerio de la Mujer ');
+		endif;
 	?>
 </h3><br>
 
@@ -9,7 +15,7 @@
 	<?php echo $this->Form->create('Answer'); ?>
 	<table class="table table-bordered" width="100%" cellspacing="0">
 		<tr>
-			<th colspan="2"><h3><?php echo __('Sección 1'); ?></h3></th>
+			<th colspan="2"><h3><?php echo __('Observación'); ?></h3></th>
 		</tr>
 		<tr>
 			<td><?php echo __('Jefatura DPI'); ?></td>
@@ -20,7 +26,7 @@
 			<td><?php echo $obsDPI; ?></td>
 		</tr>
 		<tr>
-			<th colspan="2"><h3><?php echo __('Sección 2'); ?></h3></th>
+			<th colspan="2"><h3><?php echo __('Observación'); ?></h3></th>
 		</tr>
 		<tr>
 			<td><?php echo __('Ministra'); ?></td>
@@ -31,7 +37,7 @@
 			<td><?php echo $obsMinister; ?></td>
 		</tr>
 		<tr>
-			<th><h3><?php echo __('Sección 3'); ?></h3></th>
+			<th><h3><?php echo __('Análisis'); ?></h3></th>
 		</tr>
 		<tr>
 			<td><?php echo __('Sectorialista'); ?></td>

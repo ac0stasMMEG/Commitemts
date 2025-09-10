@@ -46,7 +46,10 @@ class PeopleController extends AppController {
  * @return void
  */
 	public function add() {
-		if ($this->request->is('post')) {
+		if ($this->request->is('post')) { //debug($this->request->data); exit;
+
+			$this->request->data['Person']['parent_id'] = ($this->request->data['Person']['parent_id'] == '') ? NULL : $this->request->data['Person']['parent_id'];
+
 			$this->Person->create();
 			if ($this->Person->save($this->request->data)) {
 				$this->Flash->success(__('The person has been saved.'));
@@ -55,9 +58,10 @@ class PeopleController extends AppController {
 				$this->Flash->error(__('The person could not be saved. Please, try again.'));
 			}
 		}
-		$parentPeople = $this->Person->ParentPerson->find('list');
+		$people = $this->Person->find('all', array('conditions' => array('Person.ministry_id' => '63f2a1db-6c91-43bb-8cce-0a3c3fd738ab'), 'order' => array('Person.name' => 'ASC')));
+		$parents = Hash::combine($people, '{n}.Person.id', array('%s %s','{n}.Person.name', '{n}.Person.lastname')); //debug($parents);
 		$ministries = $this->Person->Ministry->find('list');
-		$this->set(compact('parentPeople', 'ministries'));
+		$this->set(compact('parents', 'ministries'));
 	}
 
 /**
@@ -72,6 +76,9 @@ class PeopleController extends AppController {
 			throw new NotFoundException(__('Invalid person'));
 		}
 		if ($this->request->is(array('post', 'put'))) {
+
+			$this->request->data['Person']['parent_id'] = ($this->request->data['Person']['parent_id'] == '') ? NULL : $this->request->data['Person']['parent_id'];
+			
 			if ($this->Person->save($this->request->data)) {
 				$this->Flash->success(__('The person has been saved.'));
 				return $this->redirect(array('action' => 'index'));
@@ -82,7 +89,8 @@ class PeopleController extends AppController {
 			$options = array('conditions' => array('Person.' . $this->Person->primaryKey => $id));
 			$this->request->data = $this->Person->find('first', $options);
 		}
-		$parents= $this->Person->ParentPerson->find('list');
+		$people = $this->Person->find('all', array('conditions' => array('Person.ministry_id' => '63f2a1db-6c91-43bb-8cce-0a3c3fd738ab'), 'order' => array('Person.name' => 'ASC')));
+		$parents = Hash::combine($people, '{n}.Person.id', array('%s %s','{n}.Person.name', '{n}.Person.lastname')); //debug($parents);
 		$ministries = $this->Person->Ministry->find('list');
 		$this->set(compact('parents', 'ministries'));
 	}

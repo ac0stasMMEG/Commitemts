@@ -100,8 +100,8 @@ class PaginatorComponent extends Component {
  */
 	public $settings = array(
 		'page' => 1,
-		'limit' => 20,
-		'maxLimit' => 100,
+		'limit' => 300,
+		'maxLimit' => 300,
 		'paramType' => 'named',
 		'queryScope' => null
 	);

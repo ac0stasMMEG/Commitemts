@@ -15,7 +15,8 @@
 			<?php
 				echo $this->Form->input('start', array('class' => 'form-control'));
 				echo $this->Form->input('end', array('class' => 'form-control'));
-				echo $this->Form->input('active',array('options' => array(1 => __('Si'), 0 => __('No')), 'class' => 'form-control'));
+				echo $this->Form->input('period_var', array('class' => 'form-control', 'after' => __('(*) El valor a ingresar debe estar entre el año de "Inicio" y "Fin".'), 'label' => __('Periodo Compromisos'), 'required' => true));
+				echo $this->Form->input('active',array('options' => array(1 => __('Si'), 0 => __('No')), 'class' => 'form-control', 'default' => 0));
 			?>
 			</fieldset>
 		<?php echo $this->Form->end(__('Submit'), array('class' => 'btn')); ?>

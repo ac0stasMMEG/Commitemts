@@ -2,7 +2,7 @@
 	<div class="col-xl-2 col-lg-5">
 		<div class="actions">
 			<h3><?php echo __('Acciones'); ?></h3>
-			<label><?php echo __('(*) Se deben completar todos los campos de los formularios Retroalimentacion Transverslaes y Sectoriales para el envío de retroalimentación al sector'); ?></label>
+			
 			<?php
 				$buttonSend = $this->requestAction('/commitments/get_button_send2/'.$ministryId); //debug($status);
 
@@ -13,10 +13,10 @@
 	<div class="col-xl-10 col-lg-7">
 		<table>
 			<tr>
-				<td><h3><?php echo __('Compromisos: '); ?></h3></td>
+				<td><h3><?php echo __('Compromisos de Sector: '); ?></h3></td>
 				<td>
 					<?php echo $this->Form->create('Data', array('role' => 'form')); ?>
-					<?php echo $this->Form->input('ministry_id', array('class' => 'form-control', 'label' => false, 'empty' => __('Seleccione un Sector ...'), 'label' => false, 'default' => $ministryId)); ?>
+					<?php echo $this->Form->input('ministry_id', array('class' => 'form-control', 'label' => false, 'empty' => __(' Seleccione un Sector ...'), 'label' => false, 'default' => $ministryId)); ?>
 					<?php echo $this->Form->end(); ?>
 				</td>
 			</tr>			

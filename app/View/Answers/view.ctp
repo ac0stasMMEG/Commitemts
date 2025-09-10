@@ -5,7 +5,7 @@
 	<?php echo $commitment['Commitment']['name']; ?><br><br>
 	<?php foreach($results as $period => $questions) : ?>
 		<?php $id = 'collapseCard'.$period; ?>
-		<a href="<?php echo '#'.$id; ?>" class="d-block card-header py-3 collapsed" data-toggle="collapse" role="button" aria-expanded="false" aria-controls="collapseCardExample">
+		<a href="<?php echo '#'.$id; ?>" style="text-decoration: underline;"class="d-block card-header py-3 collapsed" data-toggle="collapse" role="button" aria-expanded="false" aria-controls="collapseCardExample">
 		<h4 class="m-0 font-weight-bold text-primary"><?php echo __('Periodo ').$period; ?></h4></a>
 		<div class="collapse " id="<?php echo $id; ?>">
 			<?php foreach ($questions as $question) : ?>

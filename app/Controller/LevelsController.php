@@ -83,8 +83,8 @@ class LevelsController extends AppController {
 			$options = array('conditions' => array('Level.' . $this->Level->primaryKey => $id));
 			$this->request->data = $this->Level->find('first', $options);
 		}
-		$parentLevels = $this->Level->ParentLevel->find('list');
-		$this->set(compact('parentLevels'));
+		$parents = $this->Level->ParentLevel->find('list');
+		$this->set(compact('parents'));
 	}
 
 /**

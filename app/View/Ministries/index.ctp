@@ -1,10 +1,18 @@
-<div class="ministries index">
+<div class="row">
+<div class="col-xl-2 col-lg-5">
+<h3><?php echo __('Acciones'); ?></h3>
+<?php echo $this->Html->link(__('New Ministry'), array('action' => 'add'), array('class' => 'btn btn-success btn-block')); ?>
+		<?php echo $this->Html->link(__('List People'), array('controller' => 'people', 'action' => 'index'), array('class' => 'btn btn-success btn-block')); ?> 
+		<?php echo $this->Html->link(__('New Person'), array('controller' => 'people', 'action' => 'add'), array('class' => 'btn btn-success btn-block')); ?> 
+</div>
+<div class="col-xl-10 col-lg-7">
 	<h2><?php echo __('Ministries'); ?></h2>
-	<table cellpadding="0" cellspacing="0">
+	<table class="table table-bordered" cellspacing="0">
 	<thead>
 	<tr>
 			<th><?php echo $this->Paginator->sort('id'); ?></th>
 			<th><?php echo $this->Paginator->sort('name'); ?></th>
+			<th><?php echo $this->Paginator->sort('regional'); ?></th>
 			<th><?php echo $this->Paginator->sort('created'); ?></th>
 			<th><?php echo $this->Paginator->sort('modified'); ?></th>
 			<th class="actions"><?php echo __('Actions'); ?></th>
@@ -15,6 +23,7 @@
 	<tr>
 		<td><?php echo h($ministry['Ministry']['id']); ?>&nbsp;</td>
 		<td><?php echo h($ministry['Ministry']['name']); ?>&nbsp;</td>
+		<td><?php echo ($ministry['Ministry']['regional']) ? 'Si' : 'No'; ?>&nbsp;</td>
 		<td><?php echo h($ministry['Ministry']['created']); ?>&nbsp;</td>
 		<td><?php echo h($ministry['Ministry']['modified']); ?>&nbsp;</td>
 		<td class="actions">
@@ -40,11 +49,4 @@
 	?>
 	</div>
 </div>
-<div class="actions">
-	<h3><?php echo __('Actions'); ?></h3>
-	<ul>
-		<li><?php echo $this->Html->link(__('New Ministry'), array('action' => 'add')); ?></li>
-		<li><?php echo $this->Html->link(__('List People'), array('controller' => 'people', 'action' => 'index')); ?> </li>
-		<li><?php echo $this->Html->link(__('New Person'), array('controller' => 'people', 'action' => 'add')); ?> </li>
-	</ul>
 </div>

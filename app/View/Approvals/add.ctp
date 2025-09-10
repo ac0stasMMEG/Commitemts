@@ -26,3 +26,8 @@
 		<li><?php echo $this->Html->link(__('New Ministry'), array('controller' => 'ministries', 'action' => 'add')); ?> </li>
 	</ul>
 </div>
+<script>
+$(document).ready(function() {
+		$('.submit input').addClass('btn btn-primary');
+    });
+</script>

@@ -13,4 +13,8 @@
             echo $this->Html->link(__('Observar Sectoriales'), array('controller' => 'answers', 'action' => 'add_observation', $type, $ministryId, $commitmentSectorial['Commitment'][0]['id']), array('class' => 'btn btn-warning')); 
         endif;
     endif;
+
+    if(($level == 7) AND ($status == 1)):        
+        echo $this->Html->link(__('Descargar Compromisos'), array('controller' => 'answers', 'action' => 'pdf', $ministryId), array('class' => 'btn btn-success', 'target' => '_blank'));
+    endif;
 ?>

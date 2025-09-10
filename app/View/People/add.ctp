@@ -1,16 +1,16 @@
 <div class="people form">
 <?php echo $this->Form->create('Person'); ?>
 	<fieldset>
-		<legend><?php echo __('Add Person'); ?></legend>
+		<legend><?php echo __('Agregar Persona'); ?></legend>
 	<?php
-		echo $this->Form->input('parent_id');
-		echo $this->Form->input('ministry_id');
-		echo $this->Form->input('name');
-		echo $this->Form->input('lastname');
-		echo $this->Form->input('email');
-		echo $this->Form->input('phone');
-		echo $this->Form->input('run');
-		echo $this->Form->input('div');
+		echo $this->Form->input('parent_id', array('class' => 'form-control', 'label' => __('Sectorialista'), 'empty' => __('Seleccione una opción, si es necesario ...')));
+		echo $this->Form->input('ministry_id', array('class' => 'form-control'));
+		echo $this->Form->input('name', array('class' => 'form-control'));
+		echo $this->Form->input('lastname', array('class' => 'form-control'));
+		echo $this->Form->input('email', array('class' => 'form-control'));
+		echo $this->Form->input('phone', array('class' => 'form-control'));
+		echo $this->Form->input('run', array('class' => 'form-control'));
+		echo $this->Form->input('div', array('class' => 'form-control'));
 	?>
 	</fieldset>
 <?php echo $this->Form->end(__('Submit')); ?>
@@ -30,3 +30,8 @@
 		<li><?php echo $this->Html->link(__('New User'), array('controller' => 'users', 'action' => 'add')); ?> </li>
 	</ul>
 </div>
+<script>
+$(document).ready(function() {
+		$('.submit input').addClass('btn btn-primary');
+    });
+</script>

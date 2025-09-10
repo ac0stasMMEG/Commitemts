@@ -70,7 +70,7 @@ class PeriodsController extends AppController {
 		if (!$this->Period->exists($id)) {
 			throw new NotFoundException(__('Invalid period'));
 		}
-		if ($this->request->is(array('post', 'put'))) {
+		if ($this->request->is(array('post', 'put'))) { //debug($this->request->data); exit;
 			if ($this->Period->save($this->request->data)) {
 				$this->Flash->success(__('The period has been saved.'));
 				return $this->redirect(array('action' => 'index'));
@@ -81,6 +81,13 @@ class PeriodsController extends AppController {
 			$options = array('conditions' => array('Period.' . $this->Period->primaryKey => $id));
 			$this->request->data = $this->Period->find('first', $options);
 		}
+
+		$minYear= $this->Period->field('start', array('id' => $id));
+		$maxYear = $this->Period->field('end', array('id' => $id));
+
+		$years = array_combine(range($minYear, $maxYear), range($minYear, $maxYear));
+
+		$this->set(compact('years'));
 	}
 
 /**

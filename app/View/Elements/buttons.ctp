@@ -5,10 +5,16 @@
     $alert = ($category['Category']['all'] == 0) ? __('Esta acción eliminara el compromiso y todos los datos asociados. ¿Desea continuar?') : __('¿Está segura/o de querer eliminar los datos asociados al compromiso?');
 
     if($approval == 1): 
-        if(($level == 2) AND ($status == 1)):
+        if($status == 1):
+            if($level == 2):
+                echo $this->Html->link(__('Editar'), array('controller' => 'answers', 'action' => $action, $id), array('class' => 'btn btn-info')); 
+            elseif($level == 5):
+                echo $this->Html->link(__('Editar'), array('controller' => 'answers', 'action' => $action, $id), array('class' => 'btn btn-info')); 
+            else:
+                echo $this->Html->link(__('Ver'),array('controller' => 'answers', 'action' => 'view', $id, $ministryId), array('class' => 'btn btn-info')); 
+            endif;
+        elseif($status == 0):
             echo $this->Html->link(__('Editar'), array('controller' => 'answers', 'action' => $action, $id), array('class' => 'btn btn-info')); 
-        else:
-            echo $this->Html->link(__('Ver'),array('controller' => 'answers', 'action' => 'view', $id, $ministryId), array('class' => 'btn btn-info')); 
         endif;
     else:
         if(count($answers) == 0):

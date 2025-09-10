@@ -1,16 +1,11 @@
+<?php
+$this->Paginator->options(array(
+    'prev' => 'Anterior',  // Cambia el texto para "Previous"
+    'next' => 'Siguiente'  // Cambia el texto para "Next"
+)); 
+?>
 <div class="row">
-	<div class="col-xl-2 col-lg-5">
-		<div class="actions">
-			<h3><?php echo __('Actions'); ?></h3>
-			<?php echo $this->Html->link(__('New Category'), array('action' => 'add'), array('class' => 'btn btn-success btn-block')); ?>
-			<?php echo $this->Html->link(__('List Categories'), array('controller' => 'categories', 'action' => 'index'), array('class' => 'btn btn-success btn-block')); ?>
-			<?php echo $this->Html->link(__('New Parent Category'), array('controller' => 'categories', 'action' => 'add'), array('class' => 'btn btn-success btn-block')); ?>
-			<?php echo $this->Html->link(__('List Periods'), array('controller' => 'periods', 'action' => 'index'), array('class' => 'btn btn-success btn-block')); ?>
-			<?php echo $this->Html->link(__('New Period'), array('controller' => 'periods', 'action' => 'add'), array('class' => 'btn btn-success btn-block')); ?>
-			<?php echo $this->Html->link(__('List Commitments'), array('controller' => 'commitments', 'action' => 'index'), array('class' => 'btn btn-success btn-block')); ?>
-			<?php echo $this->Html->link(__('New Commitment'), array('controller' => 'commitments', 'action' => 'add'), array('class' => 'btn btn-success btn-block')); ?>
-		</div>
-	</div>
+	
 	<div class="col-xl-10 col-lg-7">
 		<h2><?php echo __('Tipos/Sub-Tipos'); ?></h2>
 		<table class="table table-bordered" id="dataTable" cellpadding="0" cellspacing="0">
@@ -51,9 +46,9 @@
 			?> </p>
 		<div class="paging">
 			<?php
-			echo $this->Paginator->prev('< ' . __('previous'), array(), null, array('class' => 'prev disabled'));
+			echo $this->Paginator->prev('< ' . __('Anterior'), array(), null, array('class' => 'prev disabled'));
 			echo $this->Paginator->numbers(array('separator' => ''));
-			echo $this->Paginator->next(__('next') . ' >', array(), null, array('class' => 'next disabled'));
+			echo $this->Paginator->next(__('Siguiente') . ' >', array(), null, array('class' => 'next disabled'));
 			?>
 		</div>
 	</div>

@@ -1,6 +1,6 @@
 <h3>Retroalimentacion <?php echo $questions[0]['FormType']['name']; ?></h3><br>
 <?php echo $this->Form->create('Answer'); ?>
-<table class="table table-bordered" width="100%" cellspacing="0">
+<table class="table table-bordered" id="tabla" width="100%" cellspacing="0">
 <tr>
 <td colspan="3">Ministerio</td><td colspan="3"></td></tr>
 	<?php foreach($questions as $count => $question): ?>
@@ -70,3 +70,40 @@
 	<?php endforeach; ?>
 </table>
 <?php echo $this->Form->end(__('Guardar')); ?>
+
+<script>
+	function SummerizeTable(table) {
+		$(table).each(function() {
+			$(table).find('td').each(function() {
+				var $this = $(this);
+				var col = $this.index();
+				var html = $this.html();
+				var row = $(this).parent()[0].rowIndex;
+				var span = 1;
+				var cell_above = $($this.parent().prev().children()[col]);
+
+				if(col === 0){
+					// look for cells one above another with the same text
+					while (cell_above.html() === html) { // if the text is the same
+						span += 1; // increase the span
+						cell_above_old = cell_above; // store this cell
+						cell_above = $(cell_above.parent().prev().children()[col]); // and go to the next cell above
+					}
+
+					// if there are at least two columns with the same value, 
+					// set a new span to the first and hide the other
+					if (span > 1) {
+						// console.log(span);
+						$(cell_above_old).attr('rowspan', span);
+						$this.hide();
+					}
+				}
+					
+			});
+		});
+	}
+
+	$( document ).ready(function() {
+        SummerizeTable('#tabla');
+    });
+</script>

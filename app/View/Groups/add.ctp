@@ -3,7 +3,7 @@
 	<fieldset>
 		<legend><?php echo __('Add Group'); ?></legend>
 	<?php
-		echo $this->Form->input('name');
+		echo $this->Form->input('name', array('class' => 'form-control'));
 	?>
 	</fieldset>
 <?php echo $this->Form->end(__('Submit')); ?>
@@ -17,3 +17,8 @@
 		<li><?php echo $this->Html->link(__('New User'), array('controller' => 'users', 'action' => 'add')); ?> </li>
 	</ul>
 </div>
+<script>
+$(document).ready(function() {
+		$('.submit input').addClass('btn btn-primary');
+    });
+</script>

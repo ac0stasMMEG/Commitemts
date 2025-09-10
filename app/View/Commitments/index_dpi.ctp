@@ -2,11 +2,21 @@
 	<div class="col-xl-2 col-lg-5">
 		<div class="actions">
 			<h3><?php echo __('Acciones'); ?></h3>
+			<label><?php echo __('(*) Las observaciones son opcionales.'); ?></label>
 			<?php
 				$buttonSend = $this->requestAction('/commitments/get_button_send3/'.$ministryId); //debug($status);
 
 				echo $buttonSend;
+				$fecha_actual = new DateTime(); // Obtiene la fecha y hora actual
+				$fecha_objetivo = new DateTime($fechaFin); // Crea un objeto DateTime para la fecha objetivo
+				if ($fecha_actual < $fecha_objetivo) {
+					$diferencia = $fecha_actual->diff($fecha_objetivo); ?>
+					<label>(*) quedan <?php echo $diferencia->format('%a días')+1; ?> días para realizar las observaciones</label><?php
+				} else { ?>
+					<label>(*) El plazo para realizar observaciones terminó el <?php echo  $fecha_objetivo->format('d-m-y') . "."; ?> </label>
+					<?php }
 			?>
+			
 		</div>
 	</div>
 	<div class="col-xl-10 col-lg-7">

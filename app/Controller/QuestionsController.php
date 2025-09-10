@@ -58,7 +58,7 @@ class QuestionsController extends AppController {
 			}
 		}
 		$questionTypes = $this->Question->QuestionType->find('list', array('fields' => array('id', 'full_name')));
-		$formTypes = $this->Question->FormType->find('list');
+		$formTypes = $this->Question->FormType->find('list', array('order' => array('created' => 'ASC')));
 		$this->set(compact('questionTypes', 'formTypes'));
 	}
 

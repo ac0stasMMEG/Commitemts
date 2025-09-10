@@ -2,7 +2,7 @@
 	CakePlugin::load('DebugKit');
 	CakePlugin::load('Captcha');
 	CakePlugin::load('AclExtras');
-
+	CakePlugin::load('CakePdf', array('bootstrap' => true, 'routes' => true));
 /**
  * This file is loaded automatically by the app/webroot/index.php file after core.php
  *
@@ -28,6 +28,14 @@
 
 // Setup a 'default' cache configuration for use in the application.
 Cache::config('default', array('engine' => 'File'));
+
+Configure::write('CakePdf', array(
+    'engine' => 'CakePdf.DomPdf',
+    'pageSize' => 'A4',
+    'orientation' => 'portrait'
+));
+
+define('DOMPDF_ENABLE_REMOTE', true);
 
 /**
  * The settings below can be used to set additional paths to models, views and controllers.

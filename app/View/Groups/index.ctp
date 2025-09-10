@@ -1,6 +1,13 @@
-<div class="groups index">
+<div class="row">
+<div class="col-xl-2 col-lg-5">
+<h3><?php echo __('Acciones'); ?></h3>
+<?php echo $this->Html->link(__('New Group'), array('action' => 'add'), array('class' => 'btn btn-success btn-block')); ?>
+		<?php echo $this->Html->link(__('List Users'), array('controller' => 'users', 'action' => 'index'), array('class' => 'btn btn-success btn-block')); ?> 
+		<?php echo $this->Html->link(__('New User'), array('controller' => 'users', 'action' => 'add'), array('class' => 'btn btn-success btn-block')); ?> 
+</div>
+<div class="col-xl-10 col-lg-7">
 	<h2><?php echo __('Groups'); ?></h2>
-	<table cellpadding="0" cellspacing="0">
+	<table class="table table-bordered" cellspacing="0">
 	<thead>
 	<tr>
 			<th><?php echo $this->Paginator->sort('id'); ?></th>
@@ -40,11 +47,4 @@
 	?>
 	</div>
 </div>
-<div class="actions">
-	<h3><?php echo __('Actions'); ?></h3>
-	<ul>
-		<li><?php echo $this->Html->link(__('New Group'), array('action' => 'add')); ?></li>
-		<li><?php echo $this->Html->link(__('List Users'), array('controller' => 'users', 'action' => 'index')); ?> </li>
-		<li><?php echo $this->Html->link(__('New User'), array('controller' => 'users', 'action' => 'add')); ?> </li>
-	</ul>
 </div>

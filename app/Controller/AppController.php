@@ -32,6 +32,8 @@ App::uses('Controller', 'Controller');
  */
 class AppController extends Controller {
 
+    //public $theme = "CakeAdminLTE";
+
     public $components = array(
         'Acl',
         'Auth' => array(

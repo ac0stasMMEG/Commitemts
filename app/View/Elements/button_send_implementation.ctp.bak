@@ -1,0 +1,26 @@
+<?php debug($level.' => '.$status);
+    if(empty($level) AND empty($status)):
+        echo __('(*) Se deben completar todos los Reportes de Compromisos Transversales y Sectoriales para envío a Sectorialista. <br>');
+        //echo __('(*) Se deben completar todos los Reportes de Compromisos Sectoriales para envío a Sectorialista. <br>');
+    endif;
+
+    if(($countTransversal == 0) AND ($countSectoral == 0) AND ($level <> 1)):
+    //if(($countSectoral == 0) AND ($level <> 1)):
+
+        if($level == 2):
+            echo $this->Html->link(__('Ver Observaciones Generales Transversales'), array('controller' => 'answers', 'action' => 'view_observation_sectorialist', 1, $ministryId, $period, $phase), array('class' => 'btn btn-warning')); 
+
+            echo $this->Html->link(__('Ver Observaciones Generales Sectoriales'), array('controller' => 'answers', 'action' => 'view_observation_sectorialist', 2, $ministryId, $period, $phase), array('class' => 'btn btn-warning')); 
+        else:
+            if($level == 3):
+                echo $this->Html->link(__('Ver Observaciones Generales Transversales'), array('controller' => 'answers', 'action' => 'view_observation_sectorialist', 1, $ministryId, $period, $phase), array('class' => 'btn btn-warning')); 
+
+                echo $this->Html->link(__('Ver Observaciones Generales Sectoriales'), array('controller' => 'answers', 'action' => 'view_observation_sectorialist', 2, $ministryId, $period, $phase), array('class' => 'btn btn-warning')); 
+            else:
+                $level = $status = 1;
+
+                echo $this->Form->postLink(__('Enviar Reporte'), array('controller' => 'approvals', 'action' => 'add_implementation', $level, $ministryId, $status, $period, $phase), array('confirm' => __('¿Está segura/o de enviar el reporte?'), 'class' => 'btn btn-success'));
+            endif;
+        endif;
+    endif;
+?>

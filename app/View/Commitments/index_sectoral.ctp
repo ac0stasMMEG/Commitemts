@@ -137,24 +137,73 @@
 		</div>
 	</div>
 </div>
-	<script>
-		$(".contenido").each(function() {
-			texto = $(this).html();
-			this.setAttribute("data-texto", texto);
-			if ($(this).html().length > 75) {
-				$(this)
-					.html(texto.substr(0, 75) + "...")
-					.append($("<label class = 'mas text-danger'>Ver más</label>"));
-			}
-		});
-		$(".mas").on("click", function() {
-			padre = $(this).parent();
-			texto = padre.data("texto");
-			$(padre)
-				.html(texto)
-				.css({
-					width: "100%",
-					height: "5rem"
-				});
-		});
-	</script>
+<div class="modal fade" id="observation" tabindex="-1" aria-hidden="true">
+	<div class="modal-dialog modal-xl" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="exampleModalLabel"><?php echo __('Observación de Ministra/o del Sector'); ?></h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+				</button>
+			</div>
+			<div class="modal-body">
+				<?php echo ($observation['Approval']['observation'] == '') ? __('No se incorpora ningún comentario.') : $observation['Approval']['observation']; ?>
+			</div>
+			<div class="modal-footer">
+				<?php echo $this->Form->button(__('Volver'), array('class'=>'btn btn-warning', 'id' => 'view')); ?>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal fade" id="resolution" tabindex="-1" aria-hidden="true">
+	<div class="modal-dialog modal-xs" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="exampleModalLabel"><?php echo __('Adjuntar Resolución'); ?></h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+				</button>
+			</div>
+			<div class="modal-body">
+				<?php
+					echo $this->Form->create('Data', array('url' => array('controller' => 'approvals', 'action' => 'attach'), 'type' => 'file', 'onsubmit' => "return confirm(\"Solo podrá adjuntar un único archivo. ¿Está seguro de continuar?\");"));
+
+					echo $this->Form->hidden('Data.file.ministry_id', array('value' => $ministryId)); 
+
+					echo $this->Form->input('file', array('class' => 'form-control', 'label' => false, 'required' => true, 'type' => 'file'));
+				?>
+			</div>
+			<div class="modal-footer">
+				<?php echo $this->Form->end(__('Adjuntar')); ?>
+			</div>
+		</div>
+	</div>
+</div>
+<?php echo $this->Html->script('bootstrap.js'); ?>
+<script>
+	$(".contenido").each(function() {
+    var texto = $(this).html();
+    $(this).data("texto", texto);
+    if (texto.length > 75) {
+        $(this).html(texto.substr(0, 75) + "...")
+            .append($("<label class='mas text-danger'>Ver más</label>"));
+    }
+});
+
+$(document).on("click", ".mas", function() {
+    var padre = $(this).parent();
+    var texto = padre.data("texto");
+        $(padre).html(texto)
+            .append($("<label class='menos text-danger'>Ver menos</label>"));
+});
+
+$(document).on("click", ".menos", function() {
+    var padre = $(this).parent();
+    var texto = padre.data("texto");
+    $(padre).html(texto.substr(0, 75) + "...")
+        .append($("<label class='mas text-danger'>Ver más</label>"));
+});
+
+	$("#view").click(function () {
+		$("#observation").modal('hide');
+		$(".send").css("display", "block");
+	});
+</script>
